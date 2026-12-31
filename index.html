@@ -25,7 +25,7 @@ a.bet{color:#fff;font-weight:800}
 <div class="col"><h3>DATE</h3><button class="pill on" data-date="all">All upcoming</button><button class="pill" data-date="live">Live</button><button class="pill" data-date="today">Today</button><button class="pill" data-date="tomorrow">Tomorrow</button><button class="pill" data-date="7d">Next 7 days</button></div>
 <div class="col"><h3>RESULT</h3><button class="pill on" data-band="all">All odds</button><button class="pill" data-band="low">1.01–1.02</button><button class="pill" data-band="mid">1.03–1.04</button><button class="pill" data-band="high">1.05–1.07</button></div>
 </aside><main><nav class="sports" id="sports"></nav><div id="list">Loading latest bets…</div>
-<p class="sub">Sources: OddsPapi Stake odds, stake.jp listings, Telegram <a href="https://t.me/LowOddSports" style="color:#22d3ee">Low Odds For Wager</a>. Auto-refresh every 15 seconds.</p>
+<p class="sub">Sources: OddsPapi Stake odds, stake.jp listings, Telegram <a href="https://t.me/LowOddSports" style="color:#22d3ee">Low Odds For Wager</a>. Auto-refresh every 10 seconds.</p>
 </main></div>
 <script>
 let bets=[],sport='All',band='all',dateF='all';
@@ -53,5 +53,5 @@ function render(){
 document.querySelectorAll('[data-band]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-band]').forEach(x=>x.classList.remove('on'));b.classList.add('on');band=b.dataset.band;render()});
 document.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-date]').forEach(x=>x.classList.remove('on'));b.classList.add('on');dateF=b.dataset.date;render()});
 async function load(){try{const r=await fetch('bets.json?t='+Date.now());const d=await r.json();bets=(d.bets||[]).filter(b=>b.odds>=1.01&&b.odds<=1.07);$('#upd').textContent=d.updatedAt?'Updated '+fmt(d.updatedAt):'';render()}catch(e){$('#list').textContent='Could not load bets.'}}
-load();setInterval(load,15000);
+load();setInterval(load,10000);
 </script></body></html>
