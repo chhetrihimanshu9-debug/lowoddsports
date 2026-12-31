@@ -14,10 +14,10 @@
   },
   {
    "sport": "Esports",
-   "event": "Dendele Cs Fakedoi",
-   "league": "",
+   "event": "Dendele CS vs FakeDoi",
+   "league": "Esports",
    "market": "Winner",
-   "outcome": "Dendele",
+   "outcome": "Dendele CS",
    "odds": 1.06,
    "starts": "2027-01-02T15:00:00.000Z",
    "url": "https://stake.jp/sports/e/e/e-e/1798902000000-dendele-cs-fakedoi",
@@ -25,6 +25,6 @@
    "oddsChecked": "2026-12-31T18:49:16+05:30"
   }
  ],
- "updatedAt": "2026-12-31T19:49:25+05:30",
+ "updatedAt": "2026-12-31T19:49:30+05:30",
  "sourceNote": "Stake low odds 1.01-1.07 via OddsPapi. Page auto-refreshes every 10 seconds. Verify odds on stake.jp before betting."
 }
