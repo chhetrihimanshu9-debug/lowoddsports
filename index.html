@@ -78,13 +78,27 @@ function dateCat(b){
  if(diff<=7)return '7d'; // 2-7 days ahead; live/today/tomorrow excluded
  return 'later'; // only in All upcoming
 }
+function inBand(b,bd){return bd==='all'||(!!b.odds&&bandOf(b.odds)===bd)} // unknown odds only in All odds
+function inDate(b){return dateF==='all'||dateCat(b)===dateF}
 function counts(){
- const mb=mainBets();const act=mb.filter(b=>!b.finished);const dc={all:act.length,live:act.filter(b=>dateCat(b)==='live').length,today:act.filter(b=>dateCat(b)==='today').length,tomorrow:act.filter(b=>dateCat(b)==='tomorrow').length,'7d':act.filter(b=>dateCat(b)==='7d').length,results:mb.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).length};
- const labels={all:'All upcoming',live:'Live',today:'Today',tomorrow:'Tomorrow','7d':'Next 7 days',results:'Results'};
- document.querySelectorAll('[data-date]').forEach(b=>b.textContent=labels[b.dataset.date]+' ('+dc[b.dataset.date]+')');$('#tabBets').textContent='Bets ('+act.length+')';$('#tabMy').textContent='My Bets ('+myBets.length+')';$('#tabBets').classList.toggle('on',matchF==='bets');$('#tabMy').classList.toggle('on',matchF==='my');const mc={bets:act.length,results:dc.results,won:mb.filter(b=>b.finished&&b.result==='WON').length,lost:mb.filter(b=>b.finished&&b.result==='LOST').length};const ml={bets:'Bets',results:'Results',won:'Won',lost:'Lost'};document.querySelectorAll('[data-match]').forEach(b=>{b.textContent=ml[b.dataset.match]+' ('+mc[b.dataset.match]+')';b.classList.toggle('on',matchF===b.dataset.match)});
- const bc={all:mb.length,low:mb.filter(b=>b.odds&&bandOf(b.odds)==='low').length,mid:mb.filter(b=>b.odds&&bandOf(b.odds)==='mid').length,high:mb.filter(b=>b.odds&&bandOf(b.odds)==='high').length};
+ const mb=mainBets();const act=mb.filter(b=>!b.finished);
+ // DATE counts: active bets only, mutually exclusive categories, respecting selected odds band.
+ // Unknown/later start times appear only in All upcoming, so Live+Today+Tomorrow+Next7 <= All.
+ const dateBase=act.filter(b=>inBand(b,band));
+ const dc={all:dateBase.length,live:dateBase.filter(b=>dateCat(b)==='live').length,today:dateBase.filter(b=>dateCat(b)==='today').length,tomorrow:dateBase.filter(b=>dateCat(b)==='tomorrow').length,'7d':dateBase.filter(b=>dateCat(b)==='7d').length};
+ const labels={all:'All upcoming',live:'Live',today:'Today',tomorrow:'Tomorrow','7d':'Next 7 days'};
+ document.querySelectorAll('[data-date]').forEach(b=>{b.textContent=labels[b.dataset.date]+' ('+dc[b.dataset.date]+')';b.classList.toggle('on',matchF==='bets'&&dateF===b.dataset.date)});
+ $('#tabBets').textContent='Bets ('+act.length+')';$('#tabMy').textContent='My Bets ('+myBets.length+')';$('#tabBets').classList.toggle('on',matchF==='bets');$('#tabMy').classList.toggle('on',matchF==='my');
+ // Won/Lost counts respect selected odds band, so they match the results list shown.
+ const mc={won:mb.filter(b=>b.finished&&b.result==='WON'&&inBand(b,band)).length,lost:mb.filter(b=>b.finished&&b.result==='LOST'&&inBand(b,band)).length};
+ const ml={won:'Won',lost:'Lost'};
+ document.querySelectorAll('[data-match]').forEach(b=>{b.textContent=ml[b.dataset.match]+' ('+mc[b.dataset.match]+')';b.classList.toggle('on',matchF===b.dataset.match)});
+ // ODDS counts follow the current view: in Bets view, active bets matching the selected
+ // DATE category only (finished bets never counted); in Won/Lost view, that result's bets.
+ const oddsBase=(matchF==='won'||matchF==='lost')?mb.filter(b=>b.finished&&b.result===matchF.toUpperCase()):act.filter(inDate);
+ const bc={all:oddsBase.length,low:oddsBase.filter(b=>inBand(b,'low')).length,mid:oddsBase.filter(b=>inBand(b,'mid')).length,high:oddsBase.filter(b=>inBand(b,'high')).length};
  const bl={all:'All odds',low:'1.01–1.02',mid:'1.03–1.04',high:'1.05–1.07'};
- document.querySelectorAll('[data-band]').forEach(b=>b.textContent=bl[b.dataset.band]+' ('+bc[b.dataset.band]+')');
+ document.querySelectorAll('[data-band]').forEach(b=>{b.textContent=bl[b.dataset.band]+' ('+bc[b.dataset.band]+')';b.classList.toggle('on',band===b.dataset.band)});
 }
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function sanitize(b){if(!b.event||/^\s*(vs|v)\s*$/i.test(b.event)||/^\s*vs\b/i.test(b.event))b.event=(b.outcome&&!/^(live|upcoming|finished)/i.test(b.outcome))?b.outcome+' — low odds bet':'Telegram low odds bet';if(!b.league||/^_/.test(b.league)||/^[A-Z0-9_]{2,5}$/.test(b.league))b.league='Low Odds For Wager';return b}
@@ -107,11 +121,13 @@ function renderMy(){
  $('#list').innerHTML=html;
 }
 function render(){counts();if(matchF==='my'){renderMy();return}
- const mb=mainBets();const view=matchF==='bets'?mb.filter(b=>!b.finished):mb.filter(b=>b.finished&&(matchF==='results'?(b.result==='WON'||b.result==='LOST'):b.result===matchF.toUpperCase()));
+ const mb=mainBets();
+ // Sport counts and the list use the same pool: current view + selected date + selected odds band.
+ const view=mb.filter(b=>{if(matchF!=='bets')return !!b.finished&&b.result===matchF.toUpperCase()&&inBand(b,band);return !b.finished&&inDate(b)&&inBand(b,band)});
+ if(sport!=='All'&&!view.some(b=>b.sport===sport))sport='All';
  const sports=['All',...new Set(view.map(b=>b.sport))];
  $('#sports').innerHTML=sports.map(s=>`<button class="pill ${s===sport?'on':''}" onclick="sport='${s}';render()">${s} (${s==='All'?view.length:view.filter(b=>b.sport===s).length})</button>`).join('');
- let list=mb.filter(b=>(sport==='All'||b.sport===sport)&&(band==='all'||(!b.odds||bandOf(b.odds)===band)));
- list=list.filter(b=>{if(matchF!=='bets')return !!b.finished&&(matchF==='results'?(b.result==='WON'||b.result==='LOST'):b.result===matchF.toUpperCase());if(b.finished)return false;return dateF==='all'||dateCat(b)===dateF});
+ let list=view.filter(b=>sport==='All'||b.sport===sport);
  const dateLabels={all:'Bets — live & upcoming',live:'Live bets',today:'Today — upcoming today',tomorrow:'Tomorrow', '7d':'Next 7 days'};
  if(!list.length){$('#list').innerHTML='<p>'+(matchF!=='bets'?'No finished results yet.':'No bets in '+(dateLabels[dateF]||'this category')+' right now.')+'</p>';return}
  let html=matchF==='bets'?'<h2>'+dateLabels[dateF]+'</h2>':'<h2>Results — finished matches only</h2>',cur='';
@@ -128,7 +144,7 @@ function render(){counts();if(matchF==='my'){renderMy();return}
 }
 document.querySelectorAll('[data-band]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-band]').forEach(x=>x.classList.remove('on'));b.classList.add('on');band=b.dataset.band;render()});
 document.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-date]').forEach(x=>x.classList.remove('on'));b.classList.add('on');dateF=b.dataset.date;matchF='bets';render()});
-$('#tabBets').onclick=()=>{matchF='bets';dateF='all';document.querySelectorAll('[data-date]').forEach(x=>x.classList.toggle('on',x.dataset.date==='all'));render()};
+$('#tabBets').onclick=()=>{matchF='bets';dateF='all';band='all';sport='All';render()};
 document.querySelectorAll('[data-match]').forEach(b=>b.onclick=()=>{matchF=(matchF===b.dataset.match?'bets':b.dataset.match);sport='All';render()});
 $('#tabMy').onclick=()=>{matchF='my';render()};
 function dedupe(list){const fin=new Set(list.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).map(b=>b.url));const seen=new Set();return list.filter(b=>{if(b.finished&&!(b.result==='WON'||b.result==='LOST'))return false;if(!b.finished&&fin.has(b.url))return false;const k=(b.finished?'F':'A')+b.url;if(seen.has(k))return false;seen.add(k);return true})}
