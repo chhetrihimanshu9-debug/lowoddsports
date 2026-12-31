@@ -69,7 +69,9 @@ $('#tabBets').onclick=()=>{matchF='bets';dateF='all';document.querySelectorAll('
 document.querySelectorAll('[data-match]').forEach(b=>b.onclick=()=>{matchF=b.dataset.match;render()});
 $('#tabResults').onclick=()=>{matchF='results';render()};
 function dedupe(list){const fin=new Set(list.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).map(b=>b.url));const seen=new Set();return list.filter(b=>{if(b.finished&&!(b.result==='WON'||b.result==='LOST'))return false;if(!b.finished&&fin.has(b.url))return false;const k=(b.finished?'F':'A')+b.url;if(seen.has(k))return false;seen.add(k);return true})}
-async function load(){let d=null;try{const r=await fetch('https://lowoddsports.netlify.app/.netlify/functions/lowbets?t='+Date.now());d=await r.json()}catch(e){} if(!d||!d.bets){try{const r=await fetch('bets.json?t='+Date.now());d=await r.json()}catch(e){}} if(d){bets=dedupe((d.bets||[]).map(sanitize)).filter(b=>!b.odds||(b.odds>=1.01&&b.odds<=1.07));$('#upd').textContent='Updated '+fmt(d.updatedAt||Date.now());render()}}
+async function fetchJson(u,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
+function apply(d){if(!d||!d.bets||!d.bets.length)return false;bets=dedupe(d.bets.map(sanitize)).filter(b=>!b.odds||(b.odds>=1.01&&b.odds<=1.07));$('#upd').textContent='Updated '+fmt(d.updatedAt||Date.now());render();return true}
+async function load(){let shown=bets.length>0;try{shown=apply(await fetchJson('bets.json?t='+Date.now(),6000))||shown}catch(e){} try{apply(await fetchJson('https://lowoddsports.netlify.app/.netlify/functions/lowbets?t='+Date.now(),12000))}catch(e){if(!shown)$('#list').innerHTML='<p>Bets load nahi ho payi. Page refresh karo.</p>'}}
 load();setInterval(load,10000);
 </script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
