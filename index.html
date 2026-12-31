@@ -63,4 +63,33 @@ document.querySelectorAll('[data-band]').forEach(b=>b.onclick=()=>{document.quer
 document.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-date]').forEach(x=>x.classList.remove('on'));b.classList.add('on');dateF=b.dataset.date;render()});
 async function load(){let d=null;try{const r=await fetch('https://lowoddsports.netlify.app/.netlify/functions/lowbets?t='+Date.now());d=await r.json()}catch(e){} if(!d||!d.bets){try{const r=await fetch('bets.json?t='+Date.now());d=await r.json()}catch(e){}} if(d){bets=(d.bets||[]).filter(b=>!b.odds||(b.odds>=1.01&&b.odds<=1.07));$('#upd').textContent='Updated '+fmt(d.updatedAt||Date.now());render()}}
 load();setInterval(load,10000);
+</script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+function classifySport(txt){const s=' '+txt.toLowerCase()+' ';
+ if(/valhalla|esports|cs2|counter-strike|dota|valorant/.test(s))return 'Esports';
+ if(/nba|lakers|celtics|warriors|basketball|euroleague/.test(s))return 'Basketball';
+ if(/alcaraz|djokovic|sinner|khachanov|tennis|atp|wta/.test(s))return 'Tennis';
+ if(/texans|buccaneers|chiefs|nfl/.test(s))return 'American Football';
+ if(/cricket|ipl|big bash/.test(s))return 'Cricket';
+ if(/volleyball|volley/.test(s))return 'Volleyball';
+ if(/\bfc\b|united|premier|la liga|serie a|bundesliga|cymru|nomads|rovers|copa|liga|soccer/.test(s))return 'Football';
+ if(/srl/.test(s))return 'Esports';
+ return 'Other';}
+let ocrBusy=false;
+async function ocrSports(){
+ if(ocrBusy||typeof Tesseract==='undefined')return; ocrBusy=true;
+ for(const b of bets){
+   if(b.image&&(b.sport==='Other'||b.sport==='Telegram')&&!b._ocr){
+     b._ocr=true;
+     try{const r=await Tesseract.recognize(b.image,'eng');const txt=r.data.text||'';
+       const sp=classifySport(txt); if(sp!=='Other')b.sport=sp;
+       const m=txt.match(/(1\.0[1-7])\s*[x×]/i); if(m&&!b.odds)b.odds=parseFloat(m[1]);
+       const vs=txt.split('\n').find(l=>/\bvs\b/i.test(l)); if(vs&&b.event.startsWith('Low odds'))b.event=vs.trim();
+       render();
+     }catch(e){}
+   }
+ }
+ ocrBusy=false;
+}
+setInterval(ocrSports,3000);
 </script></body></html>
