@@ -91,7 +91,7 @@ function render(){counts();if(matchF==='my'){renderMy();return}
   <div class="row"><div><div class="teams">${esc(b.event)}</div><div class="market">${esc(b.market)} · ${esc(b.outcome)}</div><div class="sub">${b.sourceName||''} · checked ${b.oddsChecked?fmt(b.oddsChecked):''}</div></div>
   <a class="odds" href="${url}" target="_blank" rel="noopener"><b>${b.odds?Number(b.odds).toFixed(2):'LOW'}</b><span>Stake</span></a></div>
   <div class="strip ${b.odds?bandOf(b.odds):'mid'}"><span>${b.odds?'₹1,000 → ₹'+Math.round(1000*b.odds).toLocaleString('en-IN'):'₹1,000 → return on stake.jp'}</span><a class="bet" href="${url}" target="_blank" rel="noopener">BET ON STAKE.JP →</a></div>
-  <div class="myrow"><input id="amt${vi}" type="number" min="0" inputmode="numeric" placeholder="Stake amount ₹ (optional)"><button class="mybtn ${inMy(b)?'done':''}" onclick="toggleMy(${vi})">${inMy(b)?'✓ In My Bets — tap to remove':'I placed this bet'}</button></div></article>`;
+  ${b.finished?'':`<div class="myrow"><input id="amt${vi}" type="number" min="0" inputmode="numeric" placeholder="Stake amount ₹ (optional)"><button class="mybtn ${inMy(b)?'done':''}" onclick="toggleMy(${vi})">${inMy(b)?'✓ In My Bets — tap to remove':'I placed this bet'}</button></div>`}</article>`;
  }
  $('#list').innerHTML=html;
 }
