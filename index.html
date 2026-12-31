@@ -12,7 +12,7 @@ main{flex:1;max-width:880px;margin:0 auto;min-width:0}
 .sports{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.sports .pill{width:auto;white-space:nowrap}
 .card{background:#141b3d;border:1px solid #26306b;border-radius:14px;padding:12px;margin:10px 0}
 .head{display:flex;justify-content:space-between;color:#93c5fd;font-size:12px}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.teams{font-weight:700}.market{color:#cbd5e1;font-size:12px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.teams{font-weight:700}.market{color:#cbd5e1;font-size:12px}.added{color:#fde68a;font-size:12px;font-weight:700;margin-top:3px}
 .odds{display:block;text-decoration:none;background:#fff;color:#111;border:3px solid #22d3ee;border-radius:12px;padding:8px 14px;text-align:center;min-width:96px}
 .odds b{font-size:24px;display:block}.odds span{color:#0891b2;font-weight:700}
 .strip{margin-top:10px;padding:8px;border-radius:8px;background:#065f46;font-size:13px;display:flex;justify-content:space-between}
@@ -36,7 +36,7 @@ function betKey(b){return ((b.url||'')+'|'+(b.event||'')+'|'+(b.outcome||'')).to
 function inMy(b){return myBets.some(m=>m.key===betKey(b))}
 function toggleMy(i){const b=viewList[i];if(!b)return;const k=betKey(b);const ix=myBets.findIndex(m=>m.key===k);
  if(ix>=0){myBets.splice(ix,1)}else{const inp=document.getElementById('amt'+i);const amt=inp?parseFloat(inp.value):NaN;
-  myBets.unshift({key:k,event:b.event,sport:b.sport,league:b.league,market:b.market,outcome:b.outcome,odds:b.odds||null,url:(b.url||'').replace('stake.com','stake.jp'),starts:b.starts,amount:isNaN(amt)?null:amt,placedAt:Date.now()});}
+  myBets.unshift({key:k,event:b.event,sport:b.sport,league:b.league,market:b.market,outcome:b.outcome,odds:b.odds||null,url:(b.url||'').replace('stake.com','stake.jp'),starts:b.starts,sourceName:b.sourceName,addedAt:betAddedAt(b),amount:isNaN(amt)?null:amt,placedAt:Date.now()});}
  saveMy();render();}
 function removeMy(k){myBets=myBets.filter(m=>m.key!==k);saveMy();render()}
 function setAmt(k,v){const m=myBets.find(x=>x.key===k);if(m){const a=parseFloat(v);m.amount=isNaN(a)?null:a;saveMy();render()}}
@@ -45,6 +45,9 @@ function resultOf(m){const f=bets.find(b=>b.finished&&(b.result==='WON'||b.resul
  return f?f.result:null}
 const $=s=>document.querySelector(s);
 function fmt(d){return new Date(d).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+function betAddedAt(b){return b.postedAt||b.addedAt||(String(b.sourceName||'').includes('Telegram')?b.starts:b.oddsChecked)}
+function ago(d){const t=new Date(d).getTime();if(!t)return'';const m=Math.max(0,Math.floor((Date.now()-t)/60000));if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.floor(m/60);if(h<24)return h+' hr ago';const dd=Math.floor(h/24);return dd+(dd===1?' day ago':' days ago')}
+function addedLine(b){const t=betAddedAt(b);if(!t||isNaN(new Date(t)))return'';const label=String(b.sourceName||'').includes('Telegram')?'Bet posted':'Bet added';return `<div class="added">🕒 ${label}: ${fmt(t)} · ${ago(t)}</div>`}
 function bandOf(o){return o<=1.02?'low':o<=1.04?'mid':'high'}
 function counts(){
  const now=Date.now();
@@ -69,8 +72,8 @@ function renderMy(){
  if(!myBets.length){html+='<p>No bets saved yet. On any bet card, tap “I placed this bet” and it will show here.</p>';$('#list').innerHTML=html;return}
  for(let i=0;i<myBets.length;i++){const m=myBets[i],r=res[i];
   const badge=r==='WON'?'<span class="badge won">✅ WON</span>':r==='LOST'?'<span class="badge lost">❌ LOST</span>':'<span class="badge pend">⏳ PENDING</span>';
-  html+=`<article class="card"><div class="head"><span>${esc(m.sport||'')} · ${esc(m.league||'')}</span>${badge}<span>${m.starts?fmt(m.starts):''}</span></div>
-  <div class="row"><div><div class="teams">${esc(m.event)}</div><div class="market">${esc(m.market||'')} · ${esc(m.outcome||'')}</div><div class="sub">Placed ${fmt(m.placedAt)}${m.amount?' · Stake ₹'+Number(m.amount).toLocaleString('en-IN'):''}${m.amount&&m.odds?' → ₹'+Math.round(m.amount*m.odds).toLocaleString('en-IN'):''}</div></div>
+  html+=`<article class="card"><div class="head"><span>${esc(m.sport||'')} · ${esc(m.league||'')}</span>${badge}<span>${m.starts&&!String(m.sourceName||'').includes('Telegram')?'Match: '+fmt(m.starts):''}</span></div>
+  <div class="row"><div><div class="teams">${esc(m.event)}</div><div class="market">${esc(m.market||'')} · ${esc(m.outcome||'')}</div>${addedLine(m)}<div class="sub">You placed this bet: ${fmt(m.placedAt)}${m.amount?' · Stake ₹'+Number(m.amount).toLocaleString('en-IN'):''}${m.amount&&m.odds?' → ₹'+Math.round(m.amount*m.odds).toLocaleString('en-IN'):''}</div></div>
   <a class="odds" href="${esc(m.url||'https://stake.jp/sports')}" target="_blank" rel="noopener"><b>${m.odds?Number(m.odds).toFixed(2):'LOW'}</b><span>Stake</span></a></div>
   <div class="myrow"><input type="number" min="0" inputmode="numeric" placeholder="Stake amount ₹ (optional)" value="${m.amount||''}" onchange="setAmt('${m.key.replace(/'/g,"\'")}',this.value)"><button class="mybtn remove" onclick="removeMy('${m.key.replace(/'/g,"\'")}')">Remove</button></div></article>`;}
  $('#list').innerHTML=html;
@@ -87,8 +90,8 @@ function render(){counts();if(matchF==='my'){renderMy();return}
  viewList=list.sort((a,b)=>a.sport.localeCompare(b.sport)||(a.odds||9)-(b.odds||9));for(let vi=0;vi<viewList.length;vi++){const b=viewList[vi];
   if(b.sport!==cur){cur=b.sport;html+=`<h2>${cur}</h2>`}
   const url=(b.url||'https://stake.jp/sports').replace('stake.com','stake.jp');
-  html+=`<article class="card"><div class="head"><span>${esc(b.sport)} · ${esc(b.league||'')}</span>${b.finished?`<span class="badge ${b.result==='WON'?'won':b.result==='LOST'?'lost':'fin'}">${b.result==='WON'?'✅ WON':b.result==='LOST'?'❌ LOST':'FINISHED'}</span>`:''}<span>${fmt(b.starts)}</span></div>
-  <div class="row"><div><div class="teams">${esc(b.event)}</div><div class="market">${esc(b.market)} · ${esc(b.outcome)}</div><div class="sub">${b.sourceName||''} · checked ${b.oddsChecked?fmt(b.oddsChecked):''}</div></div>
+  html+=`<article class="card"><div class="head"><span>${esc(b.sport)} · ${esc(b.league||'')}</span>${b.finished?`<span class="badge ${b.result==='WON'?'won':b.result==='LOST'?'lost':'fin'}">${b.result==='WON'?'✅ WON':b.result==='LOST'?'❌ LOST':'FINISHED'}</span>`:''}<span>${String(b.sourceName||'').includes('Telegram')?'':'Match: '+fmt(b.starts)}</span></div>
+  <div class="row"><div><div class="teams">${esc(b.event)}</div><div class="market">${esc(b.market)} · ${esc(b.outcome)}</div>${addedLine(b)}<div class="sub">${b.sourceName||''} · checked ${b.oddsChecked?fmt(b.oddsChecked):''}</div></div>
   <a class="odds" href="${url}" target="_blank" rel="noopener"><b>${b.odds?Number(b.odds).toFixed(2):'LOW'}</b><span>Stake</span></a></div>
   <div class="strip ${b.odds?bandOf(b.odds):'mid'}"><span>${b.odds?'₹1,000 → ₹'+Math.round(1000*b.odds).toLocaleString('en-IN'):'₹1,000 → return on stake.jp'}</span><a class="bet" href="${url}" target="_blank" rel="noopener">BET ON STAKE.JP →</a></div>
   ${b.finished?'':`<div class="myrow"><input id="amt${vi}" type="number" min="0" inputmode="numeric" placeholder="Stake amount ₹ (optional)"><button class="mybtn ${inMy(b)?'done':''}" onclick="toggleMy(${vi})">${inMy(b)?'✓ In My Bets — tap to remove':'I placed this bet'}</button></div>`}</article>`;
