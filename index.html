@@ -32,7 +32,16 @@ let bets=[],sport='All',band='all',dateF='all';
 const $=s=>document.querySelector(s);
 function fmt(d){return new Date(d).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
 function bandOf(o){return o<=1.02?'low':o<=1.04?'mid':'high'}
-function render(){
+function counts(){
+ const now=Date.now();
+ const dc={all:bets.length,live:bets.filter(b=>b.live||new Date(b.starts)<=now).length,today:bets.filter(b=>new Date(b.starts).toDateString()===new Date().toDateString()).length,tomorrow:bets.filter(b=>{let d=new Date();d.setDate(d.getDate()+1);return new Date(b.starts).toDateString()===d.toDateString()}).length,'7d':bets.filter(b=>new Date(b.starts)<now+7*864e5).length};
+ const labels={all:'All upcoming',live:'Live',today:'Today',tomorrow:'Tomorrow','7d':'Next 7 days'};
+ document.querySelectorAll('[data-date]').forEach(b=>b.textContent=labels[b.dataset.date]+' ('+dc[b.dataset.date]+')');
+ const bc={all:bets.length,low:bets.filter(b=>b.odds&&bandOf(b.odds)==='low').length,mid:bets.filter(b=>b.odds&&bandOf(b.odds)==='mid').length,high:bets.filter(b=>b.odds&&bandOf(b.odds)==='high').length};
+ const bl={all:'All odds',low:'1.01–1.02',mid:'1.03–1.04',high:'1.05–1.07'};
+ document.querySelectorAll('[data-band]').forEach(b=>b.textContent=bl[b.dataset.band]+' ('+bc[b.dataset.band]+')');
+}
+function render(){counts();
  const sports=['All',...new Set(bets.map(b=>b.sport))];
  $('#sports').innerHTML=sports.map(s=>`<button class="pill ${s===sport?'on':''}" onclick="sport='${s}';render()">${s} (${s==='All'?bets.length:bets.filter(b=>b.sport===s).length})</button>`).join('');
  let list=bets.filter(b=>(sport==='All'||b.sport===sport)&&(band==='all'||(!b.odds||bandOf(b.odds)===band)));
@@ -40,13 +49,13 @@ function render(){
  list=list.filter(b=>{const t=new Date(b.starts).getTime();if(dateF==='live')return b.live||t<=now;if(dateF==='today')return new Date(b.starts).toDateString()===new Date().toDateString();if(dateF==='tomorrow'){let d=new Date();d.setDate(d.getDate()+1);return new Date(b.starts).toDateString()===d.toDateString()}if(dateF==='7d')return t<now+7*864e5;return true});
  if(!list.length){$('#list').innerHTML='<p>No low-odds bets right now. New bets will appear here automatically.</p>';return}
  let html='',cur='';
- for(const b of list.sort((a,b)=>(a.odds||0)-(b.odds||0))){
+ for(const b of list.sort((a,b)=>a.sport.localeCompare(b.sport)||(a.odds||9)-(b.odds||9))){
   if(b.sport!==cur){cur=b.sport;html+=`<h2>${cur}</h2>`}
   const url=(b.url||'https://stake.jp/sports').replace('stake.com','stake.jp');
   html+=`<article class="card"><div class="head"><span>${b.sport} · ${b.league||''}</span><span>${fmt(b.starts)}</span></div>
-  ${b.image?`<img src="${b.image}" style="width:100%;border-radius:10px;margin:8px 0">`:''}<div class="row"><div><div class="teams">${b.event}</div><div class="market">${b.market} · ${b.outcome}</div><div class="sub">${b.sourceName||''} · checked ${b.oddsChecked?fmt(b.oddsChecked):''}</div></div>
+  <div class="row"><div><div class="teams">${b.event}</div><div class="market">${b.market} · ${b.outcome}</div><div class="sub">${b.sourceName||''} · checked ${b.oddsChecked?fmt(b.oddsChecked):''}</div></div>
   <a class="odds" href="${url}" target="_blank" rel="noopener"><b>${b.odds?Number(b.odds).toFixed(2):'LOW'}</b><span>Stake</span></a></div>
-  <div class="strip ${b.odds?bandOf(b.odds):'mid'}"><span>${b.odds?'₹1,000 → ₹'+Math.round(1000*b.odds).toLocaleString('en-IN'):'Telegram live bet — odds image/link par check karo'}</span><a class="bet" href="${url}" target="_blank" rel="noopener">BET ON STAKE.JP →</a></div></article>`;
+  <div class="strip ${b.odds?bandOf(b.odds):'mid'}"><span>${b.odds?'₹1,000 → ₹'+Math.round(1000*b.odds).toLocaleString('en-IN'):'Low odds bet — stake.jp par odds check karo'}</span><a class="bet" href="${url}" target="_blank" rel="noopener">BET ON STAKE.JP →</a></div></article>`;
  }
  $('#list').innerHTML=html;
 }
