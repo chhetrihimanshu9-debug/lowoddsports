@@ -34,6 +34,7 @@ let myBets=[];try{myBets=JSON.parse(localStorage.getItem('lowodds_my_bets_v1')||
 function saveMy(){try{localStorage.setItem('lowodds_my_bets_v1',JSON.stringify(myBets))}catch(e){}}
 function betKey(b){return ((b.url||'')+'|'+(b.event||'')+'|'+(b.outcome||'')).toLowerCase()}
 function inMy(b){return myBets.some(m=>m.key===betKey(b))}
+function mainBets(){return bets.filter(b=>!inMy(b))} // placed bets live only in My Bets
 function toggleMy(i){const b=viewList[i];if(!b)return;const k=betKey(b);const ix=myBets.findIndex(m=>m.key===k);
  if(ix>=0){myBets.splice(ix,1)}else{const inp=document.getElementById('amt'+i);const amt=inp?parseFloat(inp.value):NaN;
   myBets.unshift({key:k,event:b.event,sport:b.sport,league:b.league,market:b.market,outcome:b.outcome,odds:b.odds||null,url:(b.url||'').replace('stake.com','stake.jp'),starts:b.starts,sourceName:b.sourceName,addedAt:betAddedAt(b),amount:isNaN(amt)?null:amt,placedAt:Date.now()});}
@@ -78,10 +79,10 @@ function dateCat(b){
  return 'later'; // only in All upcoming
 }
 function counts(){
- const act=bets.filter(b=>!b.finished);const dc={all:act.length,live:act.filter(b=>dateCat(b)==='live').length,today:act.filter(b=>dateCat(b)==='today').length,tomorrow:act.filter(b=>dateCat(b)==='tomorrow').length,'7d':act.filter(b=>dateCat(b)==='7d').length,results:bets.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).length};
+ const mb=mainBets();const act=mb.filter(b=>!b.finished);const dc={all:act.length,live:act.filter(b=>dateCat(b)==='live').length,today:act.filter(b=>dateCat(b)==='today').length,tomorrow:act.filter(b=>dateCat(b)==='tomorrow').length,'7d':act.filter(b=>dateCat(b)==='7d').length,results:mb.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).length};
  const labels={all:'All upcoming',live:'Live',today:'Today',tomorrow:'Tomorrow','7d':'Next 7 days',results:'Results'};
- document.querySelectorAll('[data-date]').forEach(b=>b.textContent=labels[b.dataset.date]+' ('+dc[b.dataset.date]+')');$('#tabBets').textContent='Bets ('+act.length+')';$('#tabMy').textContent='My Bets ('+myBets.length+')';$('#tabBets').classList.toggle('on',matchF==='bets');$('#tabMy').classList.toggle('on',matchF==='my');const mc={bets:act.length,results:dc.results,won:bets.filter(b=>b.finished&&b.result==='WON').length,lost:bets.filter(b=>b.finished&&b.result==='LOST').length};const ml={bets:'Bets',results:'Results',won:'Won',lost:'Lost'};document.querySelectorAll('[data-match]').forEach(b=>{b.textContent=ml[b.dataset.match]+' ('+mc[b.dataset.match]+')';b.classList.toggle('on',matchF===b.dataset.match)});
- const bc={all:bets.length,low:bets.filter(b=>b.odds&&bandOf(b.odds)==='low').length,mid:bets.filter(b=>b.odds&&bandOf(b.odds)==='mid').length,high:bets.filter(b=>b.odds&&bandOf(b.odds)==='high').length};
+ document.querySelectorAll('[data-date]').forEach(b=>b.textContent=labels[b.dataset.date]+' ('+dc[b.dataset.date]+')');$('#tabBets').textContent='Bets ('+act.length+')';$('#tabMy').textContent='My Bets ('+myBets.length+')';$('#tabBets').classList.toggle('on',matchF==='bets');$('#tabMy').classList.toggle('on',matchF==='my');const mc={bets:act.length,results:dc.results,won:mb.filter(b=>b.finished&&b.result==='WON').length,lost:mb.filter(b=>b.finished&&b.result==='LOST').length};const ml={bets:'Bets',results:'Results',won:'Won',lost:'Lost'};document.querySelectorAll('[data-match]').forEach(b=>{b.textContent=ml[b.dataset.match]+' ('+mc[b.dataset.match]+')';b.classList.toggle('on',matchF===b.dataset.match)});
+ const bc={all:mb.length,low:mb.filter(b=>b.odds&&bandOf(b.odds)==='low').length,mid:mb.filter(b=>b.odds&&bandOf(b.odds)==='mid').length,high:mb.filter(b=>b.odds&&bandOf(b.odds)==='high').length};
  const bl={all:'All odds',low:'1.01–1.02',mid:'1.03–1.04',high:'1.05–1.07'};
  document.querySelectorAll('[data-band]').forEach(b=>b.textContent=bl[b.dataset.band]+' ('+bc[b.dataset.band]+')');
 }
@@ -106,10 +107,10 @@ function renderMy(){
  $('#list').innerHTML=html;
 }
 function render(){counts();if(matchF==='my'){renderMy();return}
- const view=matchF==='bets'?bets.filter(b=>!b.finished):bets.filter(b=>b.finished&&(matchF==='results'?(b.result==='WON'||b.result==='LOST'):b.result===matchF.toUpperCase()));
+ const mb=mainBets();const view=matchF==='bets'?mb.filter(b=>!b.finished):mb.filter(b=>b.finished&&(matchF==='results'?(b.result==='WON'||b.result==='LOST'):b.result===matchF.toUpperCase()));
  const sports=['All',...new Set(view.map(b=>b.sport))];
  $('#sports').innerHTML=sports.map(s=>`<button class="pill ${s===sport?'on':''}" onclick="sport='${s}';render()">${s} (${s==='All'?view.length:view.filter(b=>b.sport===s).length})</button>`).join('');
- let list=bets.filter(b=>(sport==='All'||b.sport===sport)&&(band==='all'||(!b.odds||bandOf(b.odds)===band)));
+ let list=mb.filter(b=>(sport==='All'||b.sport===sport)&&(band==='all'||(!b.odds||bandOf(b.odds)===band)));
  list=list.filter(b=>{if(matchF!=='bets')return !!b.finished&&(matchF==='results'?(b.result==='WON'||b.result==='LOST'):b.result===matchF.toUpperCase());if(b.finished)return false;return dateF==='all'||dateCat(b)===dateF});
  const dateLabels={all:'Bets — live & upcoming',live:'Live bets',today:'Today — upcoming today',tomorrow:'Tomorrow', '7d':'Next 7 days'};
  if(!list.length){$('#list').innerHTML='<p>'+(matchF!=='bets'?'No finished results yet.':'No bets in '+(dateLabels[dateF]||'this category')+' right now.')+'</p>';return}
