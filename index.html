@@ -49,9 +49,36 @@ function betAddedAt(b){return b.postedAt||b.addedAt||(String(b.sourceName||'').i
 function ago(d){const t=new Date(d).getTime();if(!t)return'';const m=Math.max(0,Math.floor((Date.now()-t)/60000));if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.floor(m/60);if(h<24)return h+' hr ago';const dd=Math.floor(h/24);return dd+(dd===1?' day ago':' days ago')}
 function addedLine(b){const t=betAddedAt(b);if(!t||isNaN(new Date(t)))return'';const label=String(b.sourceName||'').includes('Telegram')?'Bet posted':'Bet added';return `<div class="added">🕒 ${label}: ${fmt(t)} · ${ago(t)}</div>`}
 function bandOf(o){return o<=1.02?'low':o<=1.04?'mid':'high'}
+// DATE categories are mutually exclusive, by real match start time.
+// Telegram `starts` is the post time, NOT match time: derive match start from
+// "STARTS IN xD yH zM" + postedAt; LIVE/UPCOMING Telegram start is unknown.
+function startMs(b){
+ if(String(b.sourceName||'').includes('Telegram')){
+  const m=String(b.market||'').match(/STARTS IN\s+(?:(\d+)\s*D)?\s*(?:(\d+)\s*H)?\s*(?:(\d+)\s*M)?/i);
+  const posted=new Date(b.postedAt||b.addedAt||b.starts).getTime();
+  if(m&&(m[1]||m[2]||m[3])&&posted)return posted+(((+m[1]||0)*24+(+m[2]||0))*60+(+m[3]||0))*60000;
+  return NaN;
+ }
+ return new Date(b.starts).getTime();
+}
+function isLiveBet(b){
+ if(b.finished)return false;
+ if(b.live||/^LIVE\b/i.test(String(b.market||'')))return true;
+ const t=startMs(b);return !isNaN(t)&&t<=Date.now(); // started, not finished
+}
+function dateCat(b){
+ if(b.finished)return 'finished';
+ if(isLiveBet(b))return 'live';
+ const t=startMs(b);if(isNaN(t))return 'unknown'; // only in All upcoming
+ const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();
+ const diff=Math.round((day(new Date(t))-day(new Date()))/864e5);
+ if(diff<=0)return 'today';
+ if(diff===1)return 'tomorrow';
+ if(diff<=7)return '7d'; // 2-7 days ahead; live/today/tomorrow excluded
+ return 'later'; // only in All upcoming
+}
 function counts(){
- const now=Date.now();
- const act=bets.filter(b=>!b.finished);const dc={all:act.length,live:act.filter(b=>b.live||new Date(b.starts)<=now).length,today:act.filter(b=>new Date(b.starts).toDateString()===new Date().toDateString()).length,tomorrow:act.filter(b=>{let d=new Date();d.setDate(d.getDate()+1);return new Date(b.starts).toDateString()===d.toDateString()}).length,'7d':act.filter(b=>new Date(b.starts)<now+7*864e5).length,results:bets.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).length};
+ const act=bets.filter(b=>!b.finished);const dc={all:act.length,live:act.filter(b=>dateCat(b)==='live').length,today:act.filter(b=>dateCat(b)==='today').length,tomorrow:act.filter(b=>dateCat(b)==='tomorrow').length,'7d':act.filter(b=>dateCat(b)==='7d').length,results:bets.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).length};
  const labels={all:'All upcoming',live:'Live',today:'Today',tomorrow:'Tomorrow','7d':'Next 7 days',results:'Results'};
  document.querySelectorAll('[data-date]').forEach(b=>b.textContent=labels[b.dataset.date]+' ('+dc[b.dataset.date]+')');$('#tabBets').textContent='Bets ('+act.length+')';$('#tabMy').textContent='My Bets ('+myBets.length+')';$('#tabBets').classList.toggle('on',matchF==='bets');$('#tabMy').classList.toggle('on',matchF==='my');const mc={bets:act.length,results:dc.results,won:bets.filter(b=>b.finished&&b.result==='WON').length,lost:bets.filter(b=>b.finished&&b.result==='LOST').length};const ml={bets:'Bets',results:'Results',won:'Won',lost:'Lost'};document.querySelectorAll('[data-match]').forEach(b=>{b.textContent=ml[b.dataset.match]+' ('+mc[b.dataset.match]+')';b.classList.toggle('on',matchF===b.dataset.match)});
  const bc={all:bets.length,low:bets.filter(b=>b.odds&&bandOf(b.odds)==='low').length,mid:bets.filter(b=>b.odds&&bandOf(b.odds)==='mid').length,high:bets.filter(b=>b.odds&&bandOf(b.odds)==='high').length};
@@ -83,10 +110,10 @@ function render(){counts();if(matchF==='my'){renderMy();return}
  const sports=['All',...new Set(view.map(b=>b.sport))];
  $('#sports').innerHTML=sports.map(s=>`<button class="pill ${s===sport?'on':''}" onclick="sport='${s}';render()">${s} (${s==='All'?view.length:view.filter(b=>b.sport===s).length})</button>`).join('');
  let list=bets.filter(b=>(sport==='All'||b.sport===sport)&&(band==='all'||(!b.odds||bandOf(b.odds)===band)));
- const now=Date.now();
- list=list.filter(b=>{const t=new Date(b.starts).getTime();if(matchF!=='bets')return !!b.finished&&(matchF==='results'?(b.result==='WON'||b.result==='LOST'):b.result===matchF.toUpperCase());if(b.finished)return false;if(dateF==='live')return b.live||t<=now;if(dateF==='today')return new Date(b.starts).toDateString()===new Date().toDateString();if(dateF==='tomorrow'){let d=new Date();d.setDate(d.getDate()+1);return new Date(b.starts).toDateString()===d.toDateString()}if(dateF==='7d')return t<now+7*864e5;return true});
- if(!list.length){$('#list').innerHTML='<p>'+(matchF!=='bets'?'No finished results yet.':'No low-odds bets right now. New bets will appear here automatically.')+'</p>';return}
- let html=matchF==='bets'?'<h2>Bets — live & upcoming</h2>':'<h2>Results — finished matches only</h2>',cur='';
+ list=list.filter(b=>{if(matchF!=='bets')return !!b.finished&&(matchF==='results'?(b.result==='WON'||b.result==='LOST'):b.result===matchF.toUpperCase());if(b.finished)return false;return dateF==='all'||dateCat(b)===dateF});
+ const dateLabels={all:'Bets — live & upcoming',live:'Live bets',today:'Today — upcoming today',tomorrow:'Tomorrow', '7d':'Next 7 days'};
+ if(!list.length){$('#list').innerHTML='<p>'+(matchF!=='bets'?'No finished results yet.':'No bets in '+(dateLabels[dateF]||'this category')+' right now.')+'</p>';return}
+ let html=matchF==='bets'?'<h2>'+dateLabels[dateF]+'</h2>':'<h2>Results — finished matches only</h2>',cur='';
  viewList=list.sort((a,b)=>a.sport.localeCompare(b.sport)||(a.odds||9)-(b.odds||9));for(let vi=0;vi<viewList.length;vi++){const b=viewList[vi];
   if(b.sport!==cur){cur=b.sport;html+=`<h2>${cur}</h2>`}
   const url=(b.url||'https://stake.jp/sports').replace('stake.com','stake.jp');
