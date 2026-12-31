@@ -98,12 +98,25 @@ function render(){counts();if(matchF==='my'){renderMy();return}
 document.querySelectorAll('[data-band]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-band]').forEach(x=>x.classList.remove('on'));b.classList.add('on');band=b.dataset.band;render()});
 document.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-date]').forEach(x=>x.classList.remove('on'));b.classList.add('on');dateF=b.dataset.date;matchF='bets';render()});
 $('#tabBets').onclick=()=>{matchF='bets';dateF='all';document.querySelectorAll('[data-date]').forEach(x=>x.classList.toggle('on',x.dataset.date==='all'));render()};
-document.querySelectorAll('[data-match]').forEach(b=>b.onclick=()=>{matchF=b.dataset.match;render()});
+document.querySelectorAll('[data-match]').forEach(b=>b.onclick=()=>{matchF=(matchF===b.dataset.match?'bets':b.dataset.match);sport='All';render()});
 $('#tabMy').onclick=()=>{matchF='my';render()};
 function dedupe(list){const fin=new Set(list.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).map(b=>b.url));const seen=new Set();return list.filter(b=>{if(b.finished&&!(b.result==='WON'||b.result==='LOST'))return false;if(!b.finished&&fin.has(b.url))return false;const k=(b.finished?'F':'A')+b.url;if(seen.has(k))return false;seen.add(k);return true})}
 async function fetchJson(u,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
-function apply(d){if(!d||!d.bets||!d.bets.length)return false;bets=dedupe(d.bets.map(sanitize)).filter(b=>!b.odds||(b.odds>=1.01&&b.odds<=1.07));$('#upd').textContent='Updated '+fmt(d.updatedAt||Date.now());render();return true}
-async function load(){let shown=bets.length>0;try{shown=apply(await fetchJson('bets.json?t='+Date.now(),6000))||shown}catch(e){} try{apply(await fetchJson('https://lowoddsports.netlify.app/.netlify/functions/lowbets?t='+Date.now(),12000))}catch(e){if(!shown)$('#list').innerHTML='<p>Bets load nahi ho payi. Page refresh karo.</p>'}}
+function cleanList(list){return dedupe((list||[]).map(sanitize)).filter(b=>!b.odds||(b.odds>=1.01&&b.odds<=1.07))}
+function apply(d,merge){if(!d||!d.bets||!d.bets.length)return false;const incoming=cleanList(d.bets);
+ // Never let the 2-bet bets.json wipe out Telegram bets already on screen: merge by url, incoming wins.
+ bets=merge?cleanList([...incoming,...bets]):incoming;
+ $('#upd').textContent='Updated '+fmt(d.updatedAt||Date.now());render();return true}
+let loading=false;
+async function load(){if(loading)return;loading=true;
+ // Instant paint from last good endpoint response cached on this phone.
+ if(!bets.length){try{const c=JSON.parse(localStorage.getItem('lowodds_cache_v1')||'null');if(c)apply(c)}catch(e){}}
+ const jobs=[
+  fetchJson('bets.json?t='+Date.now(),6000).then(d=>apply(d,true)).catch(()=>false),
+  fetchJson('https://lowoddsports.netlify.app/.netlify/functions/lowbets',30000).then(d=>{const ok=apply(d,true);if(ok){try{localStorage.setItem('lowodds_cache_v1',JSON.stringify(d))}catch(e){}}return ok}).catch(()=>false)
+ ];
+ const res=await Promise.all(jobs);loading=false;
+ if(!bets.length&&!res.some(Boolean))$('#list').innerHTML='<p>Bets load nahi ho payi. Page refresh karo.</p>'}
 load();setInterval(load,10000);
 </script><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
