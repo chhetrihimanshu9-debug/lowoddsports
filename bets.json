@@ -1,4 +1,30 @@
-{"bets":[
-{"sport":"Volleyball","event":"Volley Amriswil vs STV St Gallen","league":"Nationalliga A","market":"Winner","outcome":"Volley Amriswil","odds":1.04,"starts":"2027-01-02T16:00:00.000Z","url":"https://stake.jp/sports/e/e/e-e/1798905600000-volley-amriswil-stv-st-gallen","sourceName":"OddsPapi (Stake)","oddsChecked":"2026-12-31T18:50:00+05:30"},
-{"sport":"Esports","event":"Dendele CS vs FakeDoi","league":"Esports","market":"Winner","outcome":"Dendele CS","odds":1.06,"starts":"2027-01-02T15:00:00.000Z","url":"https://stake.jp/sports/e/e/e-e/1798902000000-dendele-cs-fakedoi","sourceName":"OddsPapi (Stake)","oddsChecked":"2026-12-31T18:49:00+05:30"}
-],"updatedAt":"2026-12-31T19:45:00+05:30","sourceNote":"Stake low odds 1.01-1.07 via OddsPapi. Verify odds on stake.jp before betting."}
+{
+ "bets": [
+  {
+   "sport": "Volleyball",
+   "event": "Volley Amriswil vs STV St Gallen",
+   "league": "Nationalliga A",
+   "market": "Winner",
+   "outcome": "Volley Amriswil",
+   "odds": 1.04,
+   "starts": "2027-01-02T16:00:00.000Z",
+   "url": "https://stake.jp/sports/e/e/e-e/1798905600000-volley-amriswil-stv-st-gallen",
+   "sourceName": "OddsPapi (Stake)",
+   "oddsChecked": "2026-12-31T18:50:12+05:30"
+  },
+  {
+   "sport": "Esports",
+   "event": "Dendele Cs Fakedoi",
+   "league": "",
+   "market": "Winner",
+   "outcome": "Dendele",
+   "odds": 1.06,
+   "starts": "2027-01-02T15:00:00.000Z",
+   "url": "https://stake.jp/sports/e/e/e-e/1798902000000-dendele-cs-fakedoi",
+   "sourceName": "OddsPapi (Stake)",
+   "oddsChecked": "2026-12-31T18:49:16+05:30"
+  }
+ ],
+ "updatedAt": "2026-12-31T19:49:14+05:30",
+ "sourceNote": "Stake low odds 1.01-1.07 via OddsPapi. Page auto-refreshes every 10 seconds. Verify odds on stake.jp before betting."
+}
