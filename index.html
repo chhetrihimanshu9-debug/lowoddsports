@@ -17,11 +17,11 @@ main{flex:1;max-width:880px;margin:0 auto;min-width:0}
 .odds b{font-size:24px;display:block}.odds span{color:#0891b2;font-weight:700}
 .strip{margin-top:10px;padding:8px;border-radius:8px;background:#065f46;font-size:13px;display:flex;justify-content:space-between}
 .strip.mid{background:#5b21b6}.strip.high{background:#92400e}
-a.bet{color:#fff;font-weight:800}.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:800;font-size:12px}.badge.won{background:#065f46;color:#a7f3d0}.badge.lost{background:#7f1d1d;color:#fecaca}.badge.fin{background:#334155;color:#e2e8f0}
+a.bet{color:#fff;font-weight:800}.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:800;font-size:12px}.badge.won{background:#065f46;color:#a7f3d0}.badge.lost{background:#7f1d1d;color:#fecaca}.badge.fin{background:#334155;color:#e2e8f0}.badge.pend{background:#713f12;color:#fde68a}.myrow{display:flex;gap:8px;margin-top:8px}.myrow input{flex:1;min-width:0;padding:9px;border-radius:9px;border:1px solid #334155;background:#0b1026;color:#fff}.mybtn{padding:9px 14px;border-radius:9px;border:1px solid #a78bfa;background:#7c3aed;color:#fff;font-weight:800;cursor:pointer}.mybtn.done{background:#065f46;border-color:#34d399}.mybtn.remove{background:#7f1d1d;border-color:#f87171}.summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.summary div{flex:1;min-width:100px;background:#141b3d;border:1px solid #26306b;border-radius:12px;padding:10px;text-align:center}.summary b{display:block;font-size:18px}
 @media(max-width:640px){.layout{flex-direction:column}.cols{order:2}main{order:1;width:100%}}
 </style></head><body>
 <header><div><h1>LowOddSports</h1><div class="sub">Stake low odds 1.01–1.07 · all sports · tap odds to open stake.jp</div></div><div id="upd" class="sub"></div></header>
-<nav class="tabs"><button id="tabBets" class="on">Bets</button><button id="tabResults">Results</button></nav><div class="warn">⚠️ Odds change fast. Verify on stake.jp before betting. Low odds still lose sometimes — never bet money you cannot afford to lose.</div>
+<nav class="tabs"><button id="tabBets" class="on">Bets</button><button id="tabResults">Results</button><button id="tabMy">My Bets</button></nav><div class="warn">⚠️ Odds change fast. Verify on stake.jp before betting. Low odds still lose sometimes — never bet money you cannot afford to lose.</div>
 <div class="layout"><aside class="cols">
 <div class="col"><h3>DATE</h3><button class="pill on" data-date="all">All upcoming</button><button class="pill" data-date="live">Live</button><button class="pill" data-date="today">Today</button><button class="pill" data-date="tomorrow">Tomorrow</button><button class="pill" data-date="7d">Next 7 days</button></div>
 <div class="col"><h3>ODDS</h3><button class="pill on" data-band="all">All odds</button><button class="pill" data-band="low">1.01–1.02</button><button class="pill" data-band="mid">1.03–1.04</button><button class="pill" data-band="high">1.05–1.07</button></div>
@@ -29,7 +29,20 @@ a.bet{color:#fff;font-weight:800}.badge{display:inline-block;padding:2px 9px;bor
 </aside><main><nav class="sports" id="sports"></nav><div id="list">Loading latest bets…</div>
 </main></div>
 <script>
-let bets=[],sport='All',band='all',dateF='all',matchF='bets';
+let bets=[],sport='All',band='all',dateF='all',matchF='bets',viewList=[];
+let myBets=[];try{myBets=JSON.parse(localStorage.getItem('lowodds_my_bets_v1')||'[]')}catch(e){myBets=[]}
+function saveMy(){try{localStorage.setItem('lowodds_my_bets_v1',JSON.stringify(myBets))}catch(e){}}
+function betKey(b){return ((b.url||'')+'|'+(b.event||'')+'|'+(b.outcome||'')).toLowerCase()}
+function inMy(b){return myBets.some(m=>m.key===betKey(b))}
+function toggleMy(i){const b=viewList[i];if(!b)return;const k=betKey(b);const ix=myBets.findIndex(m=>m.key===k);
+ if(ix>=0){myBets.splice(ix,1)}else{const inp=document.getElementById('amt'+i);const amt=inp?parseFloat(inp.value):NaN;
+  myBets.unshift({key:k,event:b.event,sport:b.sport,league:b.league,market:b.market,outcome:b.outcome,odds:b.odds||null,url:(b.url||'').replace('stake.com','stake.jp'),starts:b.starts,amount:isNaN(amt)?null:amt,placedAt:Date.now()});}
+ saveMy();render();}
+function removeMy(k){myBets=myBets.filter(m=>m.key!==k);saveMy();render()}
+function setAmt(k,v){const m=myBets.find(x=>x.key===k);if(m){const a=parseFloat(v);m.amount=isNaN(a)?null:a;saveMy();render()}}
+function resultOf(m){const f=bets.find(b=>b.finished&&(b.result==='WON'||b.result==='LOST')&&betKey(b)===m.key)
+ ||bets.find(b=>b.finished&&(b.result==='WON'||b.result==='LOST')&&m.url&&b.url&&b.url.replace('stake.com','stake.jp')===m.url);
+ return f?f.result:null}
 const $=s=>document.querySelector(s);
 function fmt(d){return new Date(d).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
 function bandOf(o){return o<=1.02?'low':o<=1.04?'mid':'high'}
@@ -37,14 +50,32 @@ function counts(){
  const now=Date.now();
  const act=bets.filter(b=>!b.finished);const dc={all:act.length,live:act.filter(b=>b.live||new Date(b.starts)<=now).length,today:act.filter(b=>new Date(b.starts).toDateString()===new Date().toDateString()).length,tomorrow:act.filter(b=>{let d=new Date();d.setDate(d.getDate()+1);return new Date(b.starts).toDateString()===d.toDateString()}).length,'7d':act.filter(b=>new Date(b.starts)<now+7*864e5).length,results:bets.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).length};
  const labels={all:'All upcoming',live:'Live',today:'Today',tomorrow:'Tomorrow','7d':'Next 7 days',results:'Results'};
- document.querySelectorAll('[data-date]').forEach(b=>b.textContent=labels[b.dataset.date]+' ('+dc[b.dataset.date]+')');$('#tabBets').textContent='Bets ('+act.length+')';$('#tabResults').textContent='Results ('+dc.results+')';$('#tabBets').classList.toggle('on',matchF==='bets');$('#tabResults').classList.toggle('on',matchF!=='bets');const mc={bets:act.length,results:dc.results,won:bets.filter(b=>b.finished&&b.result==='WON').length,lost:bets.filter(b=>b.finished&&b.result==='LOST').length};const ml={bets:'Bets',results:'Results',won:'Won',lost:'Lost'};document.querySelectorAll('[data-match]').forEach(b=>{b.textContent=ml[b.dataset.match]+' ('+mc[b.dataset.match]+')';b.classList.toggle('on',matchF===b.dataset.match)});
+ document.querySelectorAll('[data-date]').forEach(b=>b.textContent=labels[b.dataset.date]+' ('+dc[b.dataset.date]+')');$('#tabBets').textContent='Bets ('+act.length+')';$('#tabResults').textContent='Results ('+dc.results+')';$('#tabMy').textContent='My Bets ('+myBets.length+')';$('#tabBets').classList.toggle('on',matchF==='bets');$('#tabResults').classList.toggle('on',matchF==='results'||matchF==='won'||matchF==='lost');$('#tabMy').classList.toggle('on',matchF==='my');const mc={bets:act.length,results:dc.results,won:bets.filter(b=>b.finished&&b.result==='WON').length,lost:bets.filter(b=>b.finished&&b.result==='LOST').length};const ml={bets:'Bets',results:'Results',won:'Won',lost:'Lost'};document.querySelectorAll('[data-match]').forEach(b=>{b.textContent=ml[b.dataset.match]+' ('+mc[b.dataset.match]+')';b.classList.toggle('on',matchF===b.dataset.match)});
  const bc={all:bets.length,low:bets.filter(b=>b.odds&&bandOf(b.odds)==='low').length,mid:bets.filter(b=>b.odds&&bandOf(b.odds)==='mid').length,high:bets.filter(b=>b.odds&&bandOf(b.odds)==='high').length};
  const bl={all:'All odds',low:'1.01–1.02',mid:'1.03–1.04',high:'1.05–1.07'};
  document.querySelectorAll('[data-band]').forEach(b=>b.textContent=bl[b.dataset.band]+' ('+bc[b.dataset.band]+')');
 }
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function sanitize(b){if(!b.event||/^\s*(vs|v)\s*$/i.test(b.event)||/^\s*vs\b/i.test(b.event))b.event=(b.outcome&&!/^(live|upcoming|finished)/i.test(b.outcome))?b.outcome+' — low odds bet':'Telegram low odds bet';if(!b.league||/^_/.test(b.league)||/^[A-Z0-9_]{2,5}$/.test(b.league))b.league='Low Odds For Wager';return b}
-function render(){counts();
+function renderMy(){
+ const res=myBets.map(m=>resultOf(m));
+ const staked=myBets.reduce((a,m)=>a+(m.amount||0),0);
+ const pot=myBets.reduce((a,m)=>a+((m.amount&&m.odds)?m.amount*m.odds:0),0);
+ let pl=0;myBets.forEach((m,i)=>{if(m.amount&&res[i]==='WON'&&m.odds)pl+=m.amount*(m.odds-1);if(m.amount&&res[i]==='LOST')pl-=m.amount});
+ const won=res.filter(r=>r==='WON').length,lost=res.filter(r=>r==='LOST').length,pend=res.length-won-lost;
+ $('#sports').innerHTML='';
+ let html='<h2>My Bets — only on this phone/browser</h2>';
+ html+=`<div class="summary"><div><b>${myBets.length}</b>Bets</div><div><b>₹${staked.toLocaleString('en-IN')}</b>Total staked</div><div><b>₹${Math.round(pot).toLocaleString('en-IN')}</b>Potential return</div><div><b>${won}W · ${lost}L · ${pend} pending</b>Results</div><div><b>${pl>=0?'+':''}₹${Math.round(pl).toLocaleString('en-IN')}</b>Profit/Loss</div></div>`;
+ if(!myBets.length){html+='<p>No bets saved yet. On any bet card, tap “I placed this bet” and it will show here.</p>';$('#list').innerHTML=html;return}
+ for(let i=0;i<myBets.length;i++){const m=myBets[i],r=res[i];
+  const badge=r==='WON'?'<span class="badge won">✅ WON</span>':r==='LOST'?'<span class="badge lost">❌ LOST</span>':'<span class="badge pend">⏳ PENDING</span>';
+  html+=`<article class="card"><div class="head"><span>${esc(m.sport||'')} · ${esc(m.league||'')}</span>${badge}<span>${m.starts?fmt(m.starts):''}</span></div>
+  <div class="row"><div><div class="teams">${esc(m.event)}</div><div class="market">${esc(m.market||'')} · ${esc(m.outcome||'')}</div><div class="sub">Placed ${fmt(m.placedAt)}${m.amount?' · Stake ₹'+Number(m.amount).toLocaleString('en-IN'):''}${m.amount&&m.odds?' → ₹'+Math.round(m.amount*m.odds).toLocaleString('en-IN'):''}</div></div>
+  <a class="odds" href="${esc(m.url||'https://stake.jp/sports')}" target="_blank" rel="noopener"><b>${m.odds?Number(m.odds).toFixed(2):'LOW'}</b><span>Stake</span></a></div>
+  <div class="myrow"><input type="number" min="0" inputmode="numeric" placeholder="Stake amount ₹ (optional)" value="${m.amount||''}" onchange="setAmt('${m.key.replace(/'/g,"\'")}',this.value)"><button class="mybtn remove" onclick="removeMy('${m.key.replace(/'/g,"\'")}')">Remove</button></div></article>`;}
+ $('#list').innerHTML=html;
+}
+function render(){counts();if(matchF==='my'){renderMy();return}
  const view=matchF==='bets'?bets.filter(b=>!b.finished):bets.filter(b=>b.finished&&(matchF==='results'?(b.result==='WON'||b.result==='LOST'):b.result===matchF.toUpperCase()));
  const sports=['All',...new Set(view.map(b=>b.sport))];
  $('#sports').innerHTML=sports.map(s=>`<button class="pill ${s===sport?'on':''}" onclick="sport='${s}';render()">${s} (${s==='All'?view.length:view.filter(b=>b.sport===s).length})</button>`).join('');
@@ -53,13 +84,14 @@ function render(){counts();
  list=list.filter(b=>{const t=new Date(b.starts).getTime();if(matchF!=='bets')return !!b.finished&&(matchF==='results'?(b.result==='WON'||b.result==='LOST'):b.result===matchF.toUpperCase());if(b.finished)return false;if(dateF==='live')return b.live||t<=now;if(dateF==='today')return new Date(b.starts).toDateString()===new Date().toDateString();if(dateF==='tomorrow'){let d=new Date();d.setDate(d.getDate()+1);return new Date(b.starts).toDateString()===d.toDateString()}if(dateF==='7d')return t<now+7*864e5;return true});
  if(!list.length){$('#list').innerHTML='<p>'+(matchF!=='bets'?'No finished results yet.':'No low-odds bets right now. New bets will appear here automatically.')+'</p>';return}
  let html=matchF==='bets'?'<h2>Bets — live & upcoming</h2>':'<h2>Results — finished matches only</h2>',cur='';
- for(const b of list.sort((a,b)=>a.sport.localeCompare(b.sport)||(a.odds||9)-(b.odds||9))){
+ viewList=list.sort((a,b)=>a.sport.localeCompare(b.sport)||(a.odds||9)-(b.odds||9));for(let vi=0;vi<viewList.length;vi++){const b=viewList[vi];
   if(b.sport!==cur){cur=b.sport;html+=`<h2>${cur}</h2>`}
   const url=(b.url||'https://stake.jp/sports').replace('stake.com','stake.jp');
   html+=`<article class="card"><div class="head"><span>${esc(b.sport)} · ${esc(b.league||'')}</span>${b.finished?`<span class="badge ${b.result==='WON'?'won':b.result==='LOST'?'lost':'fin'}">${b.result==='WON'?'✅ WON':b.result==='LOST'?'❌ LOST':'FINISHED'}</span>`:''}<span>${fmt(b.starts)}</span></div>
   <div class="row"><div><div class="teams">${esc(b.event)}</div><div class="market">${esc(b.market)} · ${esc(b.outcome)}</div><div class="sub">${b.sourceName||''} · checked ${b.oddsChecked?fmt(b.oddsChecked):''}</div></div>
   <a class="odds" href="${url}" target="_blank" rel="noopener"><b>${b.odds?Number(b.odds).toFixed(2):'LOW'}</b><span>Stake</span></a></div>
-  <div class="strip ${b.odds?bandOf(b.odds):'mid'}"><span>${b.odds?'₹1,000 → ₹'+Math.round(1000*b.odds).toLocaleString('en-IN'):'₹1,000 → return on stake.jp'}</span><a class="bet" href="${url}" target="_blank" rel="noopener">BET ON STAKE.JP →</a></div></article>`;
+  <div class="strip ${b.odds?bandOf(b.odds):'mid'}"><span>${b.odds?'₹1,000 → ₹'+Math.round(1000*b.odds).toLocaleString('en-IN'):'₹1,000 → return on stake.jp'}</span><a class="bet" href="${url}" target="_blank" rel="noopener">BET ON STAKE.JP →</a></div>
+  <div class="myrow"><input id="amt${vi}" type="number" min="0" inputmode="numeric" placeholder="Stake amount ₹ (optional)"><button class="mybtn ${inMy(b)?'done':''}" onclick="toggleMy(${vi})">${inMy(b)?'✓ In My Bets — tap to remove':'I placed this bet'}</button></div></article>`;
  }
  $('#list').innerHTML=html;
 }
@@ -68,6 +100,7 @@ document.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{document.quer
 $('#tabBets').onclick=()=>{matchF='bets';dateF='all';document.querySelectorAll('[data-date]').forEach(x=>x.classList.toggle('on',x.dataset.date==='all'));render()};
 document.querySelectorAll('[data-match]').forEach(b=>b.onclick=()=>{matchF=b.dataset.match;render()});
 $('#tabResults').onclick=()=>{matchF='results';render()};
+$('#tabMy').onclick=()=>{matchF='my';render()};
 function dedupe(list){const fin=new Set(list.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).map(b=>b.url));const seen=new Set();return list.filter(b=>{if(b.finished&&!(b.result==='WON'||b.result==='LOST'))return false;if(!b.finished&&fin.has(b.url))return false;const k=(b.finished?'F':'A')+b.url;if(seen.has(k))return false;seen.add(k);return true})}
 async function fetchJson(u,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
 function apply(d){if(!d||!d.bets||!d.bets.length)return false;bets=dedupe(d.bets.map(sanitize)).filter(b=>!b.odds||(b.odds>=1.01&&b.odds<=1.07));$('#upd').textContent='Updated '+fmt(d.updatedAt||Date.now());render();return true}
