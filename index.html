@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LowOddSports — Stake Low Odds</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b1026;color:#fff}
+header{padding:16px;background:linear-gradient(90deg,#1b1145,#062b3a);display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:22px}.sub{color:#c4b5fd;font-size:12px}
+.warn{margin:10px;padding:10px;background:#2a1608;border:1px solid #f59e0b;border-radius:10px;font-size:12px}
+.layout{display:flex;gap:10px;padding:0 10px}.cols{display:flex;gap:8px}.col{width:92px}.col h3{font-size:11px;letter-spacing:1px;color:#a78bfa}
+.pill{display:block;width:100%;margin:5px 0;padding:7px;border-radius:999px;border:1px solid #334155;background:#111827;color:#fff;font-size:12px;cursor:pointer}
+.pill.on{background:#7c3aed;border-color:#a78bfa}
+main{flex:1;max-width:880px;margin:0 auto;min-width:0}
+.sports{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.sports .pill{width:auto;white-space:nowrap}
+.card{background:#141b3d;border:1px solid #26306b;border-radius:14px;padding:12px;margin:10px 0}
+.head{display:flex;justify-content:space-between;color:#93c5fd;font-size:12px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.teams{font-weight:700}.market{color:#cbd5e1;font-size:12px}
+.odds{display:block;text-decoration:none;background:#fff;color:#111;border:3px solid #22d3ee;border-radius:12px;padding:8px 14px;text-align:center;min-width:96px}
+.odds b{font-size:24px;display:block}.odds span{color:#0891b2;font-weight:700}
+.strip{margin-top:10px;padding:8px;border-radius:8px;background:#065f46;font-size:13px;display:flex;justify-content:space-between}
+.strip.mid{background:#5b21b6}.strip.high{background:#92400e}
+a.bet{color:#fff;font-weight:800}
+@media(max-width:640px){.layout{flex-direction:column}.cols{order:2}main{order:1;width:100%}}
+</style></head><body>
+<header><div><h1>LowOddSports</h1><div class="sub">Stake low odds 1.01–1.07 · all sports · tap odds to open stake.jp</div></div><div id="upd" class="sub"></div></header>
+<div class="warn">⚠️ Odds change fast. Verify on stake.jp before betting. Low odds still lose sometimes — never bet money you cannot afford to lose.</div>
+<div class="layout"><aside class="cols">
+<div class="col"><h3>DATE</h3><button class="pill on" data-date="all">All upcoming</button><button class="pill" data-date="live">Live</button><button class="pill" data-date="today">Today</button><button class="pill" data-date="tomorrow">Tomorrow</button><button class="pill" data-date="7d">Next 7 days</button></div>
+<div class="col"><h3>RESULT</h3><button class="pill on" data-band="all">All odds</button><button class="pill" data-band="low">1.01–1.02</button><button class="pill" data-band="mid">1.03–1.04</button><button class="pill" data-band="high">1.05–1.07</button></div>
+</aside><main><nav class="sports" id="sports"></nav><div id="list">Loading latest bets…</div>
+<p class="sub">Sources: OddsPapi Stake odds, stake.jp listings, Telegram <a href="https://t.me/LowOddSports" style="color:#22d3ee">Low Odds For Wager</a>. Auto-refresh every 15 seconds.</p>
+</main></div>
+<script>
+let bets=[],sport='All',band='all',dateF='all';
+const $=s=>document.querySelector(s);
+function fmt(d){return new Date(d).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+function bandOf(o){return o<=1.02?'low':o<=1.04?'mid':'high'}
+function render(){
+ const sports=['All',...new Set(bets.map(b=>b.sport))];
+ $('#sports').innerHTML=sports.map(s=>`<button class="pill ${s===sport?'on':''}" onclick="sport='${s}';render()">${s} (${s==='All'?bets.length:bets.filter(b=>b.sport===s).length})</button>`).join('');
+ let list=bets.filter(b=>(sport==='All'||b.sport===sport)&&(band==='all'||bandOf(b.odds)===band));
+ const now=Date.now();
+ list=list.filter(b=>{const t=new Date(b.starts).getTime();if(dateF==='live')return t<=now;if(dateF==='today')return new Date(b.starts).toDateString()===new Date().toDateString();if(dateF==='tomorrow'){let d=new Date();d.setDate(d.getDate()+1);return new Date(b.starts).toDateString()===d.toDateString()}if(dateF==='7d')return t<now+7*864e5;return true});
+ if(!list.length){$('#list').innerHTML='<p>No low-odds bets right now. New bets will appear here automatically.</p>';return}
+ let html='',cur='';
+ for(const b of list.sort((a,b)=>a.odds-b.odds)){
+  if(b.sport!==cur){cur=b.sport;html+=`<h2>${cur}</h2>`}
+  const url=(b.url||'https://stake.jp/sports').replace('stake.com','stake.jp');
+  html+=`<article class="card"><div class="head"><span>${b.sport} · ${b.league||''}</span><span>${fmt(b.starts)}</span></div>
+  <div class="row"><div><div class="teams">${b.event}</div><div class="market">${b.market} · ${b.outcome}</div><div class="sub">${b.sourceName||''} · checked ${b.oddsChecked?fmt(b.oddsChecked):''}</div></div>
+  <a class="odds" href="${url}" target="_blank" rel="noopener"><b>${Number(b.odds).toFixed(2)}</b><span>Stake</span></a></div>
+  <div class="strip ${bandOf(b.odds)}"><span>₹1,000 → ₹${Math.round(1000*b.odds).toLocaleString('en-IN')}</span><a class="bet" href="${url}" target="_blank" rel="noopener">BET ON STAKE.JP →</a></div></article>`;
+ }
+ $('#list').innerHTML=html;
+}
+document.querySelectorAll('[data-band]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-band]').forEach(x=>x.classList.remove('on'));b.classList.add('on');band=b.dataset.band;render()});
+document.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-date]').forEach(x=>x.classList.remove('on'));b.classList.add('on');dateF=b.dataset.date;render()});
+async function load(){try{const r=await fetch('bets.json?t='+Date.now());const d=await r.json();bets=(d.bets||[]).filter(b=>b.odds>=1.01&&b.odds<=1.07);$('#upd').textContent=d.updatedAt?'Updated '+fmt(d.updatedAt):'';render()}catch(e){$('#list').textContent='Could not load bets.'}}
+load();setInterval(load,15000);
+</script></body></html>
