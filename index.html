@@ -160,6 +160,7 @@ async function load(){if(loading)return;loading=true;
  if(!bets.length){try{const c=JSON.parse(localStorage.getItem('lowodds_cache_v1')||'null');if(c)apply(c)}catch(e){}}
  const jobs=[
   fetchJson('bets.json?t='+Date.now(),6000).then(d=>apply(d,true)).catch(()=>false),
+  fetchJson('stake_odds.json?t='+Date.now(),6000).then(d=>apply(d,true)).catch(()=>false),
   fetchJson('https://lowoddsports.netlify.app/.netlify/functions/lowbets',30000).then(d=>{const ok=apply(d,true);if(ok){try{localStorage.setItem('lowodds_cache_v1',JSON.stringify(d))}catch(e){}}return ok}).catch(()=>false)
  ];
  const res=await Promise.all(jobs);loading=false;
