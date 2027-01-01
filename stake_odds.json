@@ -1,5 +1,20 @@
 {
-  "bets": [],
-  "updatedAt": null,
-  "sourceNote": "Stake-only OddsPapi feed. Waiting for the first successful workflow run."
+  "bets": [
+    {
+      "sport": "Soccer",
+      "event": "Newcastle Jets vs Wellington Phoenix",
+      "league": "A-League, Women",
+      "market": "Market 10308",
+      "outcome": "Selection 10309",
+      "odds": 1.01,
+      "starts": "2027-01-01T06:00:00.000Z",
+      "url": "https://stake.jp/sports/e/e/e-e/1798783200000-newcastle-jets-wellington-phoenix",
+      "sourceName": "OddsPapi (Stake)",
+      "oddsChecked": "2027-01-01T05:46:18+00:00",
+      "addedAt": "2027-01-01T05:46:18+00:00",
+      "live": false
+    }
+  ],
+  "updatedAt": "2027-01-01T05:46:19+00:00",
+  "sourceNote": "Stake-only OddsPapi prices. Only active odds from 1.01 to 1.07 with a Stake fixture URL."
 }
