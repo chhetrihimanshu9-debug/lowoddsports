@@ -1,0 +1,48 @@
+name: Check Stake API Access
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check OddsPapi account and Stake access
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request
+          key = os.environ.get("ODDSPAPI_KEY", "").strip()
+          if not key:
+              print("ERROR: GitHub Secret ODDSPAPI_KEY is missing or empty.")
+              sys.exit(1)
+          url = "https://api.oddspapi.io/v4/account?" + urllib.parse.urlencode({"apiKey": key})
+          try:
+              req = urllib.request.Request(url, headers={"User-Agent": "LowOddSports/1.0"})
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  data = json.load(response)
+          except Exception as exc:
+              print("ERROR: OddsPapi account check failed:", type(exc).__name__, str(exc))
+              sys.exit(1)
+          # Never print the API key or the full response.
+          subs = data.get("subscriptions") or []
+          print("OddsPapi account connected.")
+          if not subs:
+              print("No subscription details were returned.")
+          for sub in subs:
+              print("Active subscription:", bool(sub.get("is_active")))
+              print("Request allowance:", sub.get("request_count"), "/", sub.get("request_limit"))
+              books = sub.get("bookmakers") or {}
+              stake = books.get("stake")
+              print("Stake.com access:", "AVAILABLE" if stake is not None else "NOT INCLUDED")
+              if stake is not None:
+                  print("Stake live odds:", stake.get("has_live_odds"))
+                  print("Stake player props:", stake.get("has_player_props"))
+              print("Sports included:", len(sub.get("sport_ids") or []))
+          if not any("stake" in (s.get("bookmakers") or {}) for s in subs):
+              print("RESULT: This API key does not currently include Stake.com bookmaker access.")
+          PY
