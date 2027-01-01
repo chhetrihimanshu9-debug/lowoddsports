@@ -66,11 +66,83 @@ def telegram_finished(limit=50,pages=4):
    "live":False,"finished":True,"result":x["result"]}
  with ThreadPoolExecutor(max_workers=8) as ex: return list(ex.map(build,uniq))
 
+
+def telegram_upcoming(limit=50,pages=4):
+ """Import upcoming/live Telegram bets only when a real Stake link and 1.01-1.07 odds are found."""
+ posts=[]; before=None
+ for _ in range(pages):
+  u="https://t.me/s/LowOddSports"+(f"?before={before}" if before else "")
+  try: page=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=30).read().decode("utf-8","ignore")
+  except Exception: break
+  ids=[int(x) for x in re.findall(r'data-post="LowOddSports/(\d+)"',page)]
+  for b in page.split("tgme_widget_message_wrap")[1:]:
+   t=re.search(r'tgme_widget_message_text[^>]*>([\s\S]*?)</div>',b)
+   raw=t.group(1) if t else ""
+   plain=" ".join(_html.unescape(re.sub("<[^>]+>"," ",raw)).split())
+   upper=plain.upper()
+   if "FINISHED" in upper or re.search(r"\bWON\b|\bLOST\b|\bVOID\b",upper): continue
+   photo=(re.search(r"tgme_widget_message_photo_wrap[^>]*style=\"[^\"]*url\('([^']+)'\)",b) or [None,None])[1]
+   # Stake links may be plain text or embedded in a Telegram link button.
+   links=re.findall(r"https?://stake\.(?:com|jp)/[^\s\"'<>]+",_html.unescape(b),re.I)
+   link=next((x.rstrip(").,;") for x in links if "stake." in x.lower()),None)
+   if not link: continue
+   dt=(re.search(r'datetime="([^"]+)"',b) or [None,None])[1]
+   mid=re.search(r'data-post="[^/]+/(\d+)"',b)
+   posts.append({"id":int(mid.group(1)) if mid else 0,"dt":dt,"photo":photo,"link":link,"text":plain})
+  if not ids: break
+  before=min(ids)
+ posts.sort(key=lambda x:x["id"],reverse=True)
+ seen=set(); out=[]
+ for x in posts:
+  if x["link"] in seen: continue
+  seen.add(x["link"])
+  txt=_ocr(x["photo"]) if x["photo"] else ""
+  alltxt=txt+"\n"+x["text"]
+  oddsM=re.search(r"(1\.0[1-7])\s*[x\u00d7]?",alltxt,re.I)
+  if not oddsM: continue
+  odds=float(oddsM.group(1))
+  if not 1.01<=odds<=1.07: continue
+  raw=[l.strip() for l in txt.split("\n") if l.strip()]
+  selection=None
+  for i,l in enumerate(raw):
+   if "selection" in l.lower() and i+1<len(raw): selection=raw[i+1].strip()
+  event="Telegram low odds bet"
+  for l in raw:
+   m=re.split(r"\bvs\b",l,flags=re.I)
+   if len(m)==2 and all(len(p.strip())>=3 for p in m):
+    event=m[0].strip()+" vs "+m[1].strip(); break
+  if event=="Telegram low odds bet" and selection: event=selection+" — low odds bet"
+  sport=_classify(alltxt+" "+event)
+  market="LIVE" if re.search(r"\bLIVE\b",alltxt,re.I) else "UPCOMING"
+  countdown=re.search(r"STARTS IN\s+((?:\d+\s*D)?\s*(?:\d+\s*H)?\s*(?:\d+\s*M)?)",alltxt,re.I)
+  posted=x["dt"] or datetime.now(timezone.utc).isoformat(timespec="seconds")
+  starts=posted
+  if countdown and countdown.group(1).strip():
+   nums=re.findall(r"(\d+)\s*([DHM])",countdown.group(1),re.I)
+   mins=sum(int(n)*({"D":1440,"H":60,"M":1}[unit.upper()]) for n,unit in nums)
+   try:
+    base=datetime.fromisoformat(posted.replace("Z","+00:00"))
+    starts=(base+__import__("datetime").timedelta(minutes=mins)).isoformat()
+   except Exception: pass
+   market="UPCOMING · STARTS IN "+countdown.group(1).strip()
+  out.append({"sport":sport,"event":event,"league":"Low Odds For Wager",
+   "market":market,"outcome":selection or "Low odds selection","odds":odds,
+   "starts":starts,"postedAt":posted,"addedAt":posted,
+   "url":x["link"].replace("stake.com","stake.jp"),"image":x["photo"],
+   "sourceName":"Telegram @LowOddSports","oddsChecked":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+   "live":market=="LIVE","finished":False})
+  if len(out)>=limit: break
+ return out
+
 if __name__=="__main__":
     try: cur=json.load(open("bets.json")); keep=[b for b in cur.get("bets",[]) if not b.get("finished")]
     except Exception: keep=[]
+    upcoming=telegram_upcoming()
     fin=telegram_finished()
-    payload={"bets":keep+fin,"updatedAt":datetime.now(timezone.utc).isoformat(timespec="seconds"),
-     "sourceNote":"Stake low odds 1.01-1.07. Finished results from Telegram @LowOddSports, updated every 5 minutes. Verify odds on stake.jp before betting."}
+    # Keep only the latest Telegram upcoming entry per Stake URL; preserve API bets.
+    merged={b.get("url"):b for b in keep if b.get("url")}
+    for b in upcoming: merged[b.get("url")]=b
+    payload={"bets":list(merged.values())+fin,"updatedAt":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+     "sourceNote":"Stake low odds 1.01-1.07. Upcoming/live and finished results from Telegram @LowOddSports, updated every 5 minutes. Verify odds on stake.jp before betting."}
     json.dump(payload,open("bets.json","w"),indent=1)
-    print("kept",len(keep),"finished",len(fin),"WON",sum(b["result"]=="WON" for b in fin),"LOST",sum(b["result"]=="LOST" for b in fin))
+    print("kept",len(keep),"telegram upcoming/live",len(upcoming),"finished",len(fin),"WON",sum(b["result"]=="WON" for b in fin),"LOST",sum(b["result"]=="LOST" for b in fin))
