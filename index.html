@@ -149,7 +149,7 @@ document.querySelectorAll('[data-match]').forEach(b=>b.onclick=()=>{matchF=(matc
 $('#tabMy').onclick=()=>{matchF='my';render()};
 function dedupe(list){const fin=new Set(list.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).map(b=>b.url));const seen=new Set();return list.filter(b=>{if(b.finished&&!(b.result==='WON'||b.result==='LOST'))return false;if(!b.finished&&fin.has(b.url))return false;const k=(b.finished?'F':'A')+b.url;if(seen.has(k))return false;seen.add(k);return true})}
 async function fetchJson(u,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
-function cleanList(list){return dedupe((list||[]).map(sanitize)).filter(b=>!b.odds||(b.odds>=1.01&&b.odds<=1.07))}
+function cleanList(list){const now=Date.now();return dedupe((list||[]).map(sanitize)).filter(b=>{if(b.odds&&!(b.odds>=1.01&&b.odds<=1.07))return false;if(String(b.sourceName||'').includes('OddsPapi')){const checked=new Date(b.oddsChecked||b.addedAt||0).getTime();if(!checked||now-checked>20*60*1000)return false;const start=new Date(b.starts||0).getTime();if(start&&start<=now)return false;}return true})}
 function apply(d,merge){if(!d||!d.bets||!d.bets.length)return false;const incoming=cleanList(d.bets);
  // Never let the 2-bet bets.json wipe out Telegram bets already on screen: merge by url, incoming wins.
  bets=merge?cleanList([...incoming,...bets]):incoming;
