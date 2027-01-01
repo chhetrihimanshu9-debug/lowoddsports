@@ -55,15 +55,22 @@ def main():
         raise RuntimeError("Unexpected /fixtures response; expected a JSON array.")
 
     candidates = [f for f in fixtures if isinstance(f, dict) and f.get("fixtureId") and f.get("hasOdds")]
-    candidates.sort(key=lambda f: (f.get("statusId", 0) != 1, f.get("startTime") or ""))
-    selected = candidates[:MAX_FIXTURES]
-    print(f"Stake fixtures with odds: {len(candidates)}; checking: {len(selected)}")
+    # Avoid live fixtures: this OddsPapi account does not have live bookmaker access.
+    upcoming = [f for f in candidates if f.get("statusId") != 1]
+    upcoming.sort(key=lambda f: f.get("startTime") or "")
+    selected = upcoming[:MAX_FIXTURES]
+    print(f"Stake fixtures with odds: {len(candidates)}; upcoming (non-live): {len(upcoming)}; checking: {len(selected)}")
 
     out = []
     for idx, fixture in enumerate(selected):
         if idx:
             time.sleep(0.30)
-        data = api("odds", fixtureId=fixture["fixtureId"], bookmakers="stake", language="en")
+        try:
+            data = api("odds", fixtureId=fixture["fixtureId"], bookmakers="stake", language="en")
+        except RuntimeError as exc:
+            # A restricted or unavailable fixture should not block other upcoming fixtures.
+            print(f"Skipping fixture {fixture.get('fixtureId')}: {exc}")
+            continue
         books = data.get("bookmakerOdds") or {}
         # Exact Stake slug only; never substitute another bookmaker.
         book = books.get("stake")
