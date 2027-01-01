@@ -27,37 +27,36 @@
    "addedAt": "2026-12-31T18:49:16+05:30"
   },
   {
+   "sport": "Cricket",
+   "event": "New Zealand SRL \u2014 low odds bet",
+   "league": "Low Odds For Wager",
+   "market": "LIVE",
+   "outcome": "New Zealand SRL",
+   "odds": 1.01,
+   "starts": "2027-01-01T05:44:30+00:00",
+   "postedAt": "2027-01-01T05:44:30+00:00",
+   "addedAt": "2027-01-01T05:44:30+00:00",
+   "url": "https://stake.jp/sports/home?iid=sport%3A720723425&modal=bet",
+   "image": "https://cdn1.telesco.pe/file/asWMVDxHCJW5MLli8ToqKb4sK7rUZWNum13yfi_gr3D8YXI_BXgoD_B61azNoD2qN7Vsq2oPoaHwg6nIgMTJcbz1aX8qp9IW_isfqtnzdcTYLwaO3znmhlw6qnBA2MSEFS05OfOPN_HHHmpUFYqM0F4muLlGyHCDKA4m7v_qPmXg689XqIxtVbOHrsJqsKgjICokdooL_e6EBmVSfGBNt-bd3blVg-yeTwIRZE_36LbsKqeOxtYHTDuQdQCv6RCL24wE3z2GJYkXfJ_jfoJf78q_DCCX9tLNW1fVg0-Tro_SUuOo6VP73t_o-Jy2kiUxfm1I62mA6upfBmQ-mGv18g.jpg",
+   "sourceName": "Telegram @LowOddSports",
+   "oddsChecked": "2027-01-01T06:13:22+00:00",
+   "live": true,
+   "finished": false
+  },
+  {
    "sport": "Other",
    "event": "Telegram low odds bet",
    "league": "Low Odds For Wager",
    "market": "FINISHED",
    "outcome": "Low odds selection",
    "odds": null,
-   "starts": "2026-12-31T21:38:15+00:00",
-   "postedAt": "2026-12-31T21:38:15+00:00",
-   "addedAt": "2026-12-31T21:38:15+00:00",
-   "url": "https://stake.jp/sports/home?iid=sport%3A720609969&modal=bet",
-   "image": "https://cdn1.telesco.pe/file/eE0QCh1T8iQn8J1mTWO9A9zin2UBwXGNL5v1WXOjMfjZpPotsbEV4a_IE3ObFoc2FDPOIQj9wFt7wCtrIM7tMmqIwOv2Ec3NdaAR1-KLqfZvwGlsLIBFO7NlOzWtzp2b5IaaJKMAgwFY5RawEfTHM-EyJGejoKaJOC2DjW9P6o_1lLaAwvL6DQoXvjwstgigBifUbSEe5Y2yVHgOwwVUhQh7LKgxx_5BvY7CDC9aYJEZwsWjxijzupp-5N_4QZPNY5mqMyFSAdo9bc8UXR0U149vxrzgIms-MyYQHYuoRDT4BtHARcjHC13dd3mMt3nMjgKoImVtl-d9XjAAXWT2zQ.jpg",
-   "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
-   "live": false,
-   "finished": true,
-   "result": "LOST"
-  },
-  {
-   "sport": "Other",
-   "event": "Lee, Harrison \u2014 low odds bet",
-   "league": "Low Odds For Wager",
-   "market": "FINISHED",
-   "outcome": "Lee, Harrison",
-   "odds": 1.01,
    "starts": "2026-12-31T21:41:22+00:00",
    "postedAt": "2026-12-31T21:41:22+00:00",
    "addedAt": "2026-12-31T21:41:22+00:00",
    "url": "https://stake.jp/sports/home?iid=sport%3A720610853&modal=bet",
    "image": "https://cdn1.telesco.pe/file/SHpSVev7ZGt-I9qC3qMC1VGCPz40edILRsP8YN-d4luhUQUCWBlzT92BpopaZODZWTB8gieqSmB7DaYs8Jg-NLlIOODGlORatLhtzHJ9goAPkXO5xbN9BSqb174K72q8rL4Owo4Xq_Asgnyqf6TNPEwYAlDIEH7AtUh0wsPUIV63JGTgKtS77upb8Sd1smo7ZRzhl_owI_H2nP7KuT2_h6CZtcOjliqibrLTYoeGTUAZKfv9MrT5jmhgSUGhQ6fpN5jrpCp4CqrIaWQy2z1j9M-c3No3Z2SP2eBLqIltXy3bab-krBcNMBxdfFHK_aVTv6nuhaZUVqHqIf6TwyKMRQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:28+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -75,7 +74,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720611133&modal=bet",
    "image": "https://cdn1.telesco.pe/file/ps7UdJF9s2Jv70BnDIwE1AVBuq7Eb-hrPL3_6CUJCkqmOMjNj7Es32G0JdFfqikMLl3BvYPgmmeMOU9SWY9-x8iQ2_DHHBO-DPVyx77VjXnz21pQrYah6Nqx1du1v0VrDTncwRc2ZbIs9TvjFIHiqrKjvUe6OYONuwX2SuAEXi_r2ASFqZEdaNI7aQ2UNrLGkFSYjadawGUCxWsjvE1yfw9CW9a7E3yFJZd0DVBqfnyY6ssyYAWIGezSG_jm8gXaUQaO9HRV_VmR3fcpo4NlEEPiDzYZTqfBkNHsc6qytj-df0W4F65IpRLIJ3m7TmUuxbzCr_8kK7_bwRnvv7A9mA.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:28+00:00",
    "live": false,
    "finished": true,
    "result": "LOST"
@@ -93,7 +92,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720613322&modal=bet",
    "image": "https://cdn1.telesco.pe/file/X7YqhjTJ_HLU91Yi31PjcKX_rHq8tIhGDHMAnYClNvGCv0PZ5oQeexRKpZHGA_VJImOCQn9zniIkUt7wTyhy7iiUy3A3IWDJYwKzAHvFIQ3ZZNWYJXil59YE8_ItsXMWy5axMSRTwIAz23su4VvkckS5PfFPXso8ePHM9GMw_55JHkBmgxvQ_qFKxYfkeDFfe8oG0CJNXnJOrsLcudLd9oZrPP-B7rzMCivHRhZfUzZO_jLrsqOtFAPPNOVhrPo3pDiK_WyoktwAQuugIbg_srW6WGq1GpyEM7feG0QXbnFCZ1pWke7j1toMr5lrGnGBjtnnVsqkID176Dku1cuQCQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:28+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -111,7 +110,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720613875&modal=bet",
    "image": "https://cdn1.telesco.pe/file/uQbmzCz5t3ejSYRRrVFNGBgO5yEt4dqilnFIm-AHIe7wlIdjAg0J9yodC1yw2xpAiBkGRAu3M20DyAluZJkdvKaPHCwZcf6GoD3sxEvbpAyF8ccLGDW0qDbdiKJAF0nhlJGxoL-3aFSYYuORFZf1UeOJDnauY4FNKjjbLK8q6SOB3bpk7ilkZkp1UfJSIsNxEhWZjDyTBSIuvWngCD00XwMN9Bd7VWXqDGvR5eI_6ph3MTKnvgz5OP6vCmeejlujOL2o1O0SUy56Sj-J_ZQsznXF-JkwvuJ5mSk8rLBao5LO9GMNSNaIM7Ks-VP-w3MKOSADUBGO5T169Y8gQU_apg.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:28+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -129,7 +128,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720615743&modal=bet",
    "image": "https://cdn1.telesco.pe/file/hQ0ZCzn-dOX2plGEh57ZlZyT0PgFSim3KMLCbnrwTNnYP1ou7_SiPSgm0uhlQMk48kwusUUiAxxgyTxJGWUoI3YESYKPEsTCDiBQiXpvJQI_euXP79qfj7uh_7yJ4jgTOhDbUCYbYedDEmCTcc1I4yBCmzJ-ubLrCf2jR20vXnVBSDsrG7r86ogvUO5rm8gDD_EZlFS1LKophgb35tobr9Uf48rBXltgEFgJvNdxbXVqvAXO9lhXhx1jSTiA7XwnOHPdBD-gy1kfkCVC-mkPpU9N1_YZzVpggFX4BZDePcUFJxFWguDwGQ_g2aWMvJCYCEvDg7c0WIfYz5kceVceXQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:28+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -147,7 +146,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720617920&modal=bet",
    "image": "https://cdn1.telesco.pe/file/UGj9LqQZQh1ggzMeqB-Ob9f8Huw6svtq0_UGAOftmx771H0gb-8P7UTT9ps9ujP6MZvUpfLRuSw83u2Bo6ZHSeJEEV8MC34L--Ry_s8KX5EhFTmkHcEgeDZ8d0wWvmUfD4j54kuENx6drCc1Ca5PtwR0n6gXf3w228fOZ-Mbn8CfVgVVUG3ILrgjQHRa6EY32nIm1DukPVZL5AQoDlpllEdwJDLVvnX7qBNVvQT8zwMXgvlcMkuGnyprj0tFiZlCNY8RX6EpORHStfraQ138Cg3CixND6SqDD8HCoWWOKzHyewB9gsR9pBTRw268nvhr41SAZfiRPEC-lzwGQU2T5w.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:28+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -165,7 +164,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720619438&modal=bet",
    "image": "https://cdn1.telesco.pe/file/X6gQ7ODUhXK1mT2JapT6K8fwWD5Ok9cNxUrtOooWYftB2VN-nX2Gy-gfrrUtiCXpCx6Cqqeq3wetjlS3XcMXOu3-tf86-WKWLLgJh2WomfuhYy4deJZwQe1a8xPytKEhyq78P_3aB2MUns5EhLa-m_pk_wB4b6f0hV9RJs0ac9UdTyZ3bJe_ib1OgqYjOx4XrEte3beKbfDARcnilCtHhz0IWhO_MA7zGWf34TVvUjrWt9WhByeMMketPUy1Sse2Oxef9RDFRXUfoxmueqf2rsYPWkddMT3jer4JGjSHLHRiwf_ck5dbo6XtUewkse0QGrRImrKeXQl4Tc7dTq8TxA.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:28+00:00",
    "live": false,
    "finished": true,
    "result": "LOST"
@@ -183,7 +182,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720629816&modal=bet",
    "image": "https://cdn1.telesco.pe/file/LGGhgR-2s0vpUm8AvIskCcjzgwyO0NekmS-QVueVYEvbBhFdWHx5LEQYS2MNyyHwek3bDdyZMLrW0OanGVZ8gbXfdH-v6QVxixlB_YTX0vWUF5PFENvkWIMR_C-NqjCoJmjZ2X5yvCV6sUPdHsEitFQkyXpv9DWNZykBupJKaLngZrQQmqbHq25jrRfRNQDImyJ__ROMwC_C-ZPRc0Ywqa9XiLnsSwDGqeEgA_NapyZZB-t4TZK4YyV2A9i5rSyqNqd0ItwnCIX92GEaRoRJ2kKXJmdhwLGbvqz8a93xt0cBgy5Gvyh1ujp3cm1RH7v2QUXms-K0XmQalLy9pH6qMg.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:28+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -201,7 +200,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720637955&modal=bet",
    "image": "https://cdn1.telesco.pe/file/E-DGa1de1nSFQaAlqGbCA9gKyOeNxxYgOua5IO8PRzoRJFQK73COoKNmvlMMhuXgFEUR1f-AB_jn01Hy4mLrXyg_LYYwQuUrUNjlQf37af7sO1HA_x7dXlThI0_gdjNniLOqCDtuJLftnR5xS5eWe6AXYEuEeL9p2nMZ5vJ5o9kf6BRSsP56JIjdipwjQ0bbezVrTMv-jVLT_Mh2ZSosGKwIol_VHxNN24GMXzSKKASUA3hN5vSj24YsPxiOnN8WEBCdNUcAZ-nPbEQFcmpZrtMWwxZ5yxjq4giJKdcWEp5mEjS0lrHq3Y0U9x9eEOnMuWuC7VUG1p3lD0hd3McoaA.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -219,7 +218,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720638753&modal=bet",
    "image": "https://cdn1.telesco.pe/file/PkZ5XaJFeo8T-4qof-q_KWRGTWFImUDM6HkHdqhl1U7t4fNCnSmaW0WSQVDT3Y2Wq4mMSKW899NnsdEfln9hHS7To8jXSYmJGCFOSDMNVAyx1Vwd28efwZbFPE_eWcsuFm-0YDiclr5MEyKey_oT6hgdf2qndQ3mr8f6oEREx1DexxzVuJScDCF9QyCldih-fNObV6tmKkYEhLwSewC8fWdup3awV4vuwvYAX3V4eUyTxZLUK3KCBCXb9UQZig-gW9UkzQm0oa6th33xbQSgQY3zpDE2nJvnCqNQ9ZvgfiAq2WMlfpsbwRb36A6GyQCJWs4wXY50UVIQOx79PjLSlQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -237,7 +236,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720638781&modal=bet",
    "image": "https://cdn1.telesco.pe/file/HT9tkNaVOqIRErh9PtbcAyFo3YgNqJcSCRQuKnY7aAdqjW9xDmbi6y7ddSCvEWKlAFr7OnAl1hGpnXUUktAgwfJ2axHAJ5N5QczOcmzp1fppMPdgg6UsFxz52UT0vBi7q8Xw2XtWmq4bkY7gE8SXlAwdPfLDJXGsAJ9JlJzIy22YvIvTNDTxHoazX82LLnTxa8eGJtHXTDpSZanfxODnWSMy8HNc4awM2B_m1WN2inNnYv1anBx9chArsR4HBCtFP0HEDly3fg1KLiVPnGNvGnk1QpcdVreoUKt8bedMAgKZ6pPCBqf4WJDh8wSwfi3N7_kiGsNkIkryrFNeqeXHVg.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -255,7 +254,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720639822&modal=bet",
    "image": "https://cdn1.telesco.pe/file/Ec8SZIVpYuazXFssJWfjaKZbcyRtkB5X7AnfMxI5mNek_sUqhAxa6gKRrniqGE6sguR-M-_tSiMSIuoLuYjG0YnVEIWK66XIJOwNcPivRPWPvHpfS-dibtrqtB_F9rwAj9wABC9Hx5NYGY-3FccYWQnOj2ONy-OdjDdYR5cSWK0uRHWTkmBZ-m00ypsNqnFZiEuIi9QNpUSnR18s5K9PFmDr_LJZCMEp_JpbpmEf1FlkK9PMc763pI2wPPp7W6cryvbyXkNaLP51dfFHONbQS6c7OvbwXZz_Ige3Weef6itdyPGQZtVblvgmQrqfXVGWZfmsJ5awGm-Qu7jid_5e7Q.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -273,7 +272,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720648711&modal=bet",
    "image": "https://cdn1.telesco.pe/file/S4kNRn3bxhyyjylXiyv--YfLJl-f7vixRZmEeXS2cqEhjDWgV3gq-w6d4XSUyYV7nhAQaL7s13OJdsCaaaiHSSrraSEiGi5HKW9QntCz0ge5RP2bEXSBadFdd3I8UZEWaEl3iJk8YkS46cVVrnuJhaQVpHJBVmbZ9tBb_neGw1vrZ378w2QLwtIkVaUa8NwF1l1T0oFPqo8_67MAVyJSA7g1rzfI5O7gLnb5HDLsKoUEyfbZuUiDxYPw3ocLO77Z6V_gdAAkbjzBAXNex3r1TK5mrTcFkWcwKmEWNaEsLNwiYUEFqqot48ti9pX5GeziFrYWFma3D5iL_JTi630Hog.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -291,7 +290,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720650457&modal=bet",
    "image": "https://cdn1.telesco.pe/file/IhnEGWPLWSBRhrprfL7mlAseSQuX96nSS1tGavyxy7tcQVfzpZ0Jv9mzz0JMVUaxEssy3Imyvx0GgoNoKhaHjGpOyvSwni79rhCARBnET4xow-qH8IgAJCSuboTKHWPafuuwUGjqcaDAhWI1BL65uKmEXFGj0DRrbOQcKl2mVvoqUwUYAAKu6UKjfNURQi7YgxR3SFyf0kg6LU3MVuOgdzYm4nMzkngSKpPgPSJeVqo94mAztPTT_cqj5hoz0O2b-ptaz-2-dX3QuPxu6caEEjaVrcqiSPUd96e0gIuXHxrM4TCkMXDg4WD5R8xnEZltxNfiwFEa1XTWsj11VTMJLQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -309,7 +308,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720651124&modal=bet",
    "image": "https://cdn1.telesco.pe/file/OJq2SNX3wtigLm2xeQTpdQPkqbfkgzEFcSXukQK8n5Y44hoWtdBBMZWGqzFumLEdCc_U4ZLhOBQsFohrugOlW-qZyHqE1d6mQk0yVf4tsUHdu_6_-_BlBzrOfcqUZvKI8ll7P3_KQZMthPRTEbWqR_CbEcAzi5NMlbjJ2Yv7-zgxLIyzhCfa1uCuk8xROQSs8y-upKDVKFzcHFmx8NAAGVOUi2MywvirijyiZHdQ4Y8Mmz1SjNL43KC5b3_YSvQ-px2aevCvud0SAaE-HMurtJgYbZzeAyC4wxaHg0NIS6QAX6uWDJFe1tbqLmrb2Qawy3qPrpdNlyM3_BvYxkhnYw.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -327,7 +326,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720654223&modal=bet",
    "image": "https://cdn1.telesco.pe/file/CbM9xmwm9qOiJ10j9rAwjr5Qjuwe7xIZ9EAWnV4eKjl_ABJ5pnkRHSwpIkvpc82xnuIc7pqUb5DbHG3D97cmjcZKuXQbe3N6WapMhQLu-pvdQnovkSWcOIVidJcbqUiNT8Y1Yd1BICEblI7fDgwjBp-PeJqRn5uuxEtD_xkj2Ab_imCxARd5OWRe5gI3tiEknOM_EefZTXc-pyzzFwTya5bfvJqwn3PVa0uBNVMvh7o-0VAN8NvJqUUTo2B3eEYO7uz88xaIh4YFIH-Zcax5WRB8z1hK-TBqNg5-5UuVtKnD-G9sXTqNxJOMIL-lVyN2-4adM4KDs1G-hFH_TTSfyA.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -345,7 +344,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720656481&modal=bet",
    "image": "https://cdn1.telesco.pe/file/EtuPnTIgA5CFRs1vZgl8gb4BVNUybaTmDTMzCNJ2aranKwHvvwOSeyiDNrT9KJ9B4k_QuT5KKvDGqUXaoApg67-87-nXNb1JtoVftDls9oFCtkotCzaXO9i2IlSViMr4fVz7_4ff0jGL5Zsp13oiLVpMSfvMj4hJesqd55_823bYfqJF6UY_d9aAdrxGw2p46UB5AQ-KzjMycEyUme1nSGoYfUWqAraif3PGhIjEjBTcelOvZU0W3PrN_RE_g8vTjYvMhkgPRcY8jkzaPJDuyKxNiclh0vBeSrxDmG7yby8k-LGslhFSe3zhHkzSruzp5PN-x7Aj-pVnMh08AOZ8KQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -363,7 +362,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720657967&modal=bet",
    "image": "https://cdn1.telesco.pe/file/gfhlQtQAprxSs12elT7ptztRdcVRiikpwQAKJOPTQEVz2_48hfJBYLNEPVHbLyqLjujNNNTovAT7lRrOpTAwptqjseMhDquteMn-CirGElu22v49LxOULw1k9fa24Uf146jcBKvkW1eam6j5Dd1l3pvEnA06cfcss6YTy5WjGcSHbeZ91yM-AOHgkQwo0CrdExG077AY35leUr7Dmb-IqmAOv9Ur7TZBLLX3vcUPhmpr29sb0VdrRcNwgv-nfRbR7o7Kyfr7ZIfM3emFUh_KT6-O7hXNjycOGJQ6xqWrMGKPBscblHNZJAWrDGQkydI6F6PuccWGkjOoZtdANSR-2Q.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -381,7 +380,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720670294&modal=bet",
    "image": "https://cdn1.telesco.pe/file/V1o68Ql_fF86EfkCCKnxDNArvJ0MxXgAUtNtCdyvp4l6Bco0ymO-nJL772OvKA7A7yWofdNdG1sVtYjQHNBUfsKuQsTVpIPY2UYea_f8cJv_d1B1bm5NjHjttCf19MgaaRAx41OXYM3eYVmt1Lxk8YTL0rfHdkwGbUxjUO97w-Gx2TNh-Qn0IW9gOMvHTSdEwif8P251xUDg6q7ByTFMG18VXpKoMxArwJTj4W6XyHcjAhlAgk7C7HMEUfYNu6Xw-rr6xEqNNH34pAT8jXcNHyafLG3gQof5UTisAfh6K7eTEgSUrtWn9Mp-rpcYN9kowkAdD25tM0q64NDg6pFa_Q.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -399,7 +398,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720672717&modal=bet",
    "image": "https://cdn1.telesco.pe/file/B58qq58eEWD0qFudiGO2-Vtf4qG1cNXckQzpmfUOCw5pKdNQaibwGL8LR82nMjWmjt7ksI0gsXsasd3vWncAAQmRIUvMdulHn1Jvq4fBHFxQpbOdx0bHYdJVz6Gl5nL4tmh7p_nKWQgWA8sUEaUbbmVOt_mx3vfUbi5C1jP6p2oMlcj_3almppmk_RDIV4VdZ3ubFO2XsXIVpRYqGaFXDrkfc9szTLVp_ZVaqqYKcVRFDxOasFMM6S-0POlYDYeaI5Yz9xlVNj-_j4sVQTT-YWJt3HBX1u6P5QJbbHhShdT0u697PTZaBmuwyE4ft3OhGP1pCMZjg57ATV9YncD32w.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -417,7 +416,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720674455&modal=bet",
    "image": "https://cdn1.telesco.pe/file/gQHeQWjaLZgXfSn8w7cDH_LD1MTSGAjhq4RHuXIgT925X8YMJyrLoJVuqgO6H-B3va3qtoj0zTSS9y4LBopGv5zYY5zxRZq1a4NZLqmi1Gns5QF-PX6jNgI_eCqJbGDMqAGJwDjpo-sDH2Ca9dylRzwbDVzLxnj9TTOuWi__ROOnPeBfhp5mZ5Mt-jV2-WVj9p6_T-T0x_I3YH1JJtAili-v3Lm1oHfJnVhCRw8fLLXTFk_gQBqCcPj1K9RdW5ldjmiZvzt1DEccojJjp82HXfwSnlCIPqW4BvsKsSoGOyN8Br6q2-vf3xKx6FJwYG5-VOcDSag-vwiW0cXh-HLurQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:53+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -435,7 +434,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720677618&modal=bet",
    "image": "https://cdn1.telesco.pe/file/nuVsq3QkBn7bSrFPa6SwfWgTkZ-Ouoh8WDwlMIH8I_XtZfLIH4BO9utJSRIrnS3jiaPSXQfsECGMfEX5K9ktcsbVrPhanqEmgqj462U_Cfijp0TewqqyBlLZU2pb1SbbXq6UjfS6tpeNHhchtRG8eXRrV433LpZ5foSGSOmGIOGC1kRZhq4EyGnegAJJGrHj7EZNIZhYrEjBgbe_KeSdNDCpx0wRCJWAbYbDfFqgQgDly9ZjrzlcqAweQzWUSuj1X1ddJANE9-cK14qf2TKIs5N3o9PL9K-kIrCgvaOKQ9HB0skJKCJu4Qwus4uzF-iYlyrlgaPOu2edlraUv3q8Ag.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -453,7 +452,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720680976&modal=bet",
    "image": "https://cdn1.telesco.pe/file/kILw1J7HoQqBhOI8LHZCQf1tss-hnE--9o4qf74JyCtOxyIjrjh-vQ8zhwRmS3DDDWmBSRxwZVfXdtZaL6JXHG9YiWj0utaGRVm6py3B5qNATTsxp9xhW-ei3Fw62wrFdALCSyP5dm2LO9g7nJlloQ-RSl8rgahK2ueSEKthdFAqd2na0cRvCxztX8nAkS7CKiITrl4YT0pUiv4lACU8CVsFJOJJn3v2YMeO6qcP7MDbw52TF1rPPCvFUAd7irYdgCkFBtO931lQeYYCfoKvIO14BOhGnBuSNnpeInORoKFp848vapqaPkO4V_lqAdLAfWV0g174-y6-o--MpYkDmw.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -471,7 +470,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720682659&modal=bet",
    "image": "https://cdn1.telesco.pe/file/Tpu24iu6MmTsMWKD40BggGulCmSrg8L0DsRzp5MuUOMcuNbyGUkNkPYMbPT4Vj5xSjjkL2FKBijfsm9UC8INued7lnlz6t8UB-uG7dtTGABd5bADk6BFTpK6c3Y6LN5eg3B0R9efIacaokpfIOtoQn2HMQkAgSyYqduGai0qTqzTYNIkT34tj-PVYmeqMVJ2rWw60-UOGwp-ObuHytDQqYyb-HhZlq1QIlPDnMGJjSJQ8hd0u-jWWerJeUKQYdOp8DHHcHhcqCbLCh-jAwJ8nCSvvZzIqCES46NyuhoniqHnJMaPV7GubrmPKJAbwpfAVARVy9C7kTFBMU-clS1FRg.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:29+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -489,7 +488,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720682820&modal=bet",
    "image": "https://cdn1.telesco.pe/file/V2D29e_enwIJOqe5wk_0Q0LNzTKAE579e-Xlz_bHbbqiA4uvfFGfAnh13IlJZ0YhycotZPndA1PCmHMuRnueighs2EoriVc2ZdLQN0529R1BYO8nwaBAI2hLdxTUaPGOWwteQSeHcP2vZvaNTdk1Z9rOAtAaibh1Jn9sVJtkGgBYJC5Mu-ShB7mZYHmZ2PQBFCpuhoR4ZOTqTe_iNflNK2h17gdMYozbOS40Wa8ETYMASl7lq_dUMadQPgMiH_evZV9wn88vElXLhYOwvsKUPE0Qqf4dYNobXspF9kBbkhPLY5heQ6BBdCNI9uEwSgC2dd_uoV2cE_VIrgYGJv9iyQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -507,7 +506,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720683833&modal=bet",
    "image": "https://cdn1.telesco.pe/file/cesE7zl-TiMGFnCr1L5ksIlrMte2Mld6BFv7-yWL_pSicgif7AFtqOm51iHsNWT5N20DWOUCotP0nOrydto-fr7s2_QVnNklUqAQLtV8VtL1DB54IpbLZ4L9NxtFag_uxBFB9MehhFBW12YgIJijM7IglbdxaYEQ6bNqM_Kq3n8QBhQx_OepoxOUhkcxYqxpvNb9sRwjJCE8la0lGtwglqojzh-TYlTGLkkJPNjfVnQfN_S6o963A0h5YOlW8pywaM48MXZU-eWvmfUjTDjlhLGEqVQAyS2rc7IJbWG7nLnt4f7F3XhAQPCAc81bJYGf0fhKsQu0yj0CGpM8fLRnyw.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -525,7 +524,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720683879&modal=bet",
    "image": "https://cdn1.telesco.pe/file/XEW3QqjaopPBJwlgk3DCrv4ASfq5Sn56USuDZbMKDczzFSpFhQIM3w-7G7kk1eQypRELGmNhKh99G4mVxv1zSpyyPoKdinmGw8jbj9mY09ErLuVz0JdnDFdtQUlfUR7mmEAoxZqbBEwq4QRg7bkuRLqH4AxO2wfV6IJt8YRVKhJKh7mBWgDippjymcLNGcsmQX-40AvHTMMT7OC3a6GllaB2C4YSMCNV-oKIdUrNqnlVZ5L7SmXeufXDFzFZlOpYxp4J0nGimmi2x4JiCmx13hrd5zsL9yvKBfctP_3LYwDRFRKd6Xo4AKObXkBwGmeHttxhY90dBt12Mr3Wy01itA.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -543,7 +542,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720685776&modal=bet",
    "image": "https://cdn1.telesco.pe/file/of7Dxl9RHhWyVqgU_DnGnFHWZ4seI_IKCVexXmepPIAGVwDwG36lJWYPI7Td_uPfGjevvEKR2-ntAEZCMl3Jbbi1clhDebX8-8suNI0JRBSEW6-mPFt70RpUGkRh-ZIAFk9EfObHuYyekn7jvnn27sAJZR3_GxpfYp6qky2pi80nGdIHF8fK_-iI1OunJIrITg0lgmUiTDQPGf6eGz0q6O9BgTU14bWfMMZV93m7R5p28_j89JsFRp1dVPJAWJOJbI9919zaTAZKnaM2ZdxbdO9F5g9uH_r45Je-lfILUKmnEIjaMqBnFCAyhSZE9P38frEtX-T_gwNXof3Y0ZnFfg.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -561,7 +560,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720685984&modal=bet",
    "image": "https://cdn1.telesco.pe/file/BNCkh4EceLjat_AswzeuZsNTxNTbmaN7KoYq5-dfSAffqykMWY5jLEV7E70gzWgAD31oo1ItPjhrWB6mrGXujbYwE06d2T_Y4MQAsj5UB0hx7EHyvzzSOKc9VEjIDzxSQuP-flDqS5jq5IOy-12yqkxv53lxDjrLW9j3SWjCy0S1eXOmbE46_ZbLJFEhdlxC7q2cKceOEY_qxP78N1zvfp_1uYgz8gyMezloHRpzXV4-n-5wekpSxTm9eczkIP00qJ3SFikQeZeIr2SmI3Uxn70-K-J2KVVk2GIXtAX3HLF_Fuk1C28KiewCLIG3742QnVEiU7Be5RldKzuLfSqI6w.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -579,7 +578,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720691251&modal=bet",
    "image": "https://cdn1.telesco.pe/file/QhSa0bGvm8YtNYPmUo9puEzNrBrq9heH1sBGwLGdMd6XALkpZh_wZOajYUmDaSreDg9CdwqbJK0xKlJh99CD4vkw47nWE2AtCp8x1MSnwSA8-5l7LsAX7Cx3Yp3XfB92ou-7a-qt4PZAZ7RYJJm73ve36B-64as-tcW6Hmtfj2UoDJxnzeyIN8wUKwipy2FNDwXda0X8TkDkoOlg1TflxiAQmoNXrkYMjttIpOkkN8bJyivvweZYJOjXwIOt_DXtrsUPPo37anK0IZi5mzoh46HGYj-VJYVVG9880Uta53JnsTXbbKM9wDBDWAWPqjoBwQIVgiWIgXid0afTJLv67Q.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -597,7 +596,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720691405&modal=bet",
    "image": "https://cdn1.telesco.pe/file/XzVFAHOz2NadgA5SDqHtclQDxQUXB5IZbdmoCx8zUTF9tx0t_GAyyqHqmbfnaG2WK19ZeioTs0N2ATqGot35SaZ7KUs0ZRQozqhVVFpZhqrjMtmwhAW1R5WbRuUQK5QAgrHQoyGyFxTyT8XUDQfFv74f-fnUtCoP4tDeHMatH3ZtKxqNxhXsIPCNniwPdBk7vCABLch_ENDw9f7ycbbD4ejWgVRLJyhh3vSOOigpBa05FPBNJ5elK3VZ7rC6Kpgq-ddiObOEAorsQnGibnn0six6_4vUqFgopIT67y9xLd1uFja1UW19sj16-i59TImg23NyQD9gpfeDja6kt-le_Q.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -615,7 +614,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720691732&modal=bet",
    "image": "https://cdn1.telesco.pe/file/Madvg4PnbVQpGdh7EH4fTIqdT2CHjWXOsumMQFanmxy3kkC0R4UiHMBFq4plke4SBuuJ4sbDRSRHQPifLsmeIEw0EgtsOpi4mVUqGQ_LsZ0oH6CeVxl-cXI6S7szY_dtDjH_S5CjNBd7Tjabm2SPCJtmu4wfIfFK14bL9YuTQ4NvEyxfTB4i06UV2ZlHAs5ezAny2dk3YgNceI9bfgwDo_NLRxLVv7bnIeB_MVQWizW2mSo6oHGK2IwKkwVWpVkBQb8-dGQ8DLuWpO8Amt99FaXPr3gAZXZ1QRgXfGoMesuyKRid27ZeSqGd14DoSCCCZExiZ_a29qy0bXOmzu89Iw.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -633,7 +632,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720692026&modal=bet",
    "image": "https://cdn1.telesco.pe/file/N-QRQurPnW2dMiIOFn0wvzk2y3z5sCLdQiz-WHiNwL9bOV1ulo4io7Qm-2UBXwtCTUpO-0DIg2d5MwOp1SqOg5ZAFQVSmjniAg7KNb4kFr9IYObihtwKwXgRIuhLhx1LinJHl50t93S1ZYhn4zrDPKh1A8NHnS2AOrE6Cv5JPFgPxPBjQxfSQ6vZntSoxRRfyLIjAdj-pkOWJyP50K45JsCYh_GzBRXmIdMjkW4LIHlf33Tld9PHqKVpMtFjd4TBZ83V1sP8BcAmivrHIRjS6aHxVyqVEonSgOQdrM31ekS2I4spn_sFpk1CJgcvzE0xldW1x8Ix0pjdE3QBO3XdYg.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -651,7 +650,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720692209&modal=bet",
    "image": "https://cdn1.telesco.pe/file/H2hqeYJD7ZTkEj_Rdp-zF7_aY8yAZGSnEFUxqa-0xRWRr0V1KLSVKFlqDmM1TcuyqNglB2P56brAJ8XL_uKXMpt_hgcLVK9mtaDWdalXpWefC_DslvnKCj9ncxuXzJk31fxkjb1xktl8bP30seBtgPdxHAF_URu8GRAvKDKSqqPd0wpX0LOTAdormqOAkagV8c6DeplW6oCC7lWLnm-nhfz_VsU_KWxL8zdiGRY79lx6u4a4B9EEMQ2p5yiFctaNQDh89jedbfN3H-JAMKyesx5htNDIF1EfbgBoxrQhjw2SQcGtiRYPpNQn-963XMAWD9gHsG2vxo1CB7clHqqWRQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -669,7 +668,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720692734&modal=bet",
    "image": "https://cdn1.telesco.pe/file/s19BUqLobGlj4uNk026Btp2GxkBl-ZoZPp5258QX3n4nWdwRnX9FZYF1o9F3N7MdCgDSIDsY3nWK0t1pKnNMHVzE21CStfoesQsrB8LtX5y-0ibYYVevNeX7qpPQMHV7ZgPYej6xNEn6gaKW-HL4omZNMZ3eubliq9n7jCO1IzhZ8mSiBIVLuF4hi3M83DRdjPHXmX2ejtJQVkw81A-l1uOAEN2XKiZcCGiQBHNSH-3G7pCj9M_GUwkg7wwqZniSzsEPmXIhEi5VnRffjyr2XKUcMo7a8kl3mtiF28IZgErwZQDAbigYylme7kdtuQvrTNQFNvv9zXAbp2ekoF41HA.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -687,7 +686,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720695759&modal=bet",
    "image": "https://cdn1.telesco.pe/file/MWTPDxjxKTiDsSsy1Ch52STG4Q0RaoOhCYjVU4zajF0BxfutLLEbUQQGbZIUPrMKkfc0MKvIFt6H9L7U_jMRCaDYFyfLgAR3NNWco-a8vEEprkLLwGvTeX1aZ6uZtx51ODK630F8gNqX8nJdGpU4n6C44R8snusLcRxujrkkm4wRy5iXML6rNN48HtFUkbcbl3bgW-ApXQiTASPwpMPTFGru27J3jtRO8OxzBRS1fOKZncpqZmW6dAMX-i-yjfbXoNTtyHwPOzc8J4q2SzELz2Li_6KoL7ud-f88XW4ScGlcoVwaInneavFuQ3PPrU0cwJAkrXJ-eKlpmSeBIXdz6A.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -705,7 +704,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720695850&modal=bet",
    "image": "https://cdn1.telesco.pe/file/geXcmUogAUmS45MgSP5n5BeqvJZ-YCpes5G_ZOGxzVmJvgDLHR8PWLs8Bdp_4E7x2xov_8qQ7fy5wUeobB6RexcjnfR1ZPRp32Rhe1S8JT5_8F58zlARWuqewrX4PeqKQ0QxQu8JNS8iQLgfrFo0KoHdJYU2nQakb8ETy4CwT5MdU6FZ2I_CK-GZfdNjOAS3T3KC768duJqvsJSCX5jf4Ze8MXE5dyUwzeVMYflEFjGrqWpC2hfpJqGA9_JnbJZuTdG-UpsqbAL0UR3JatMm3sD8_D2BEN47KEt11njVSkIIfY9GmMh5yLldfuHQQ7Mt2yKyMnx-vfOtLUlhpV5IzQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -723,7 +722,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720695873&modal=bet",
    "image": "https://cdn1.telesco.pe/file/CmkgPXXnJ1Fa9SL6ZXN9uoMDRqlR9atLvTstVqpfVCnM2rkU_ttieZGiqV09aK9nV2dmsF77muYpEGFQgTZuLOLFMpMKqTzop4tH-oEcop8_S-YVdpSO6xOc1aE2isVgTcR6-f3C5138jlwnEqrsNnV8KbELfsJxsS9xR_uOd_ffBg1XGFhujWbYdsqU_BmCsXIe1msF3wnJjTja8FqXQMcA1uCiPKRV9AoZgFmrS95zgCGFxM3NArh9lA9m1YYAk9ctEkDRTyGMu1VJq49xGTSyeG288KSJLdWSs9bEwDP-gdm2bPHeld_6b5O6uptny3UIcVQYSoca0OuL_0X85g.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -741,7 +740,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720696131&modal=bet",
    "image": "https://cdn1.telesco.pe/file/V1YXSbM36oA7NXZWh06tPdfFXfM26BmATjHaWhJtwYNGUqXlz7RV8Ywm3Rd2tIL_jz38cptgjh1lqwhWxMRJtdijV4tad3xAoQSoDXpt7S8c9rxlxtqGfM8uspaKCyjlnuIh_77Ms5YUGHlgo-ZiGeCKIwHoGr_s6ZBvWOrAvBwzY5sFoU7w-7qaMlGD1ZNdVK2i4CxLlBSLtuLraALhMRzG3tsV_pFVqIs8kb935LEgSbkIqgxAZCb3GfJHAY7ZjYJHpIqQUxsbN1IG9RW1pE5G7uTP-XlHPzfHGu9uhxUmV1HoDig3qMH07gLKeTi9s3TUNdg7JeGBBafV-zk9TA.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -759,7 +758,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720696587&modal=bet",
    "image": "https://cdn1.telesco.pe/file/k-WE4VivWLtklQwF7eLuQVyh0sKmydUKIEsu1qCAYvpK-ClgZWZ3HAGCcX2r27VMu3Vr_O6VHq0UotSQkgcbMDGURk1mQS8r8RU0PmSlb3SfBmDm0E8lU9JXuB0fVwJzIj5MbyMaE_fF9lyX13BzeIq-0vLHImNKTiLwviHdvkUA7sb6A7eSv2NPeX_XW8j6Rqjm-Fd7qH5gDWIYAVqESUqcGlLOmZdiSURl4LEH6iC1Ybeq4Vx8P64gQgDgEtXT-Kh2vmUBrdAKKCIxI5Wum74XHQhp_Ie9vErJolMBJpE0IXfqGq1VhzCKCSymYM-p4N1gK3oR19O6uOmx6gBTmQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:30+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -777,7 +776,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720697173&modal=bet",
    "image": "https://cdn1.telesco.pe/file/P_nUm7bRNHVkmccLoVO0tPDFhWJLs7Na-PGtyaAyvL0ubMlTfda1JbogqpcSfZ-UTqBLOgXaFnZMTDSNnmj3nixb5VgGXPT2jzaCOewCmKRsdcJNNMRxO9ufOYhw-aVrdsgLPcc2S9_bnJ7SGNWNhcv5N_SXuJNu2sAVnit7JFirW-oAoMJKfSMN8Lwg8w3tcUn8_5h7kBJG7kdur2MCfbchqoFRxPBIwHZKFnGbmhiPw3reMxJXCRgJKv3zFLOB-WsffaEMsAKfM6LrQ5h3rl44QUuSGELswr_B4kwL9mKf2LfGhYgAXdVZfk-_1KuDV7eW0T4M8ylXBsD-SG3iwg.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:31+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -795,7 +794,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720698546&modal=bet",
    "image": "https://cdn1.telesco.pe/file/iHUSw7_kpMGSBUvWvA2g03foSfWqoUr0asyG1g1X-voUUzgst0W9AB8ET1hDfrfHb7nRspCG08K9ZvJowMEAPzKCO3-78jNc36VdDJYtbE26u4oRNBYzDe_xLGTppVIWJD8LI1QjhXVdvb_eEmpFCNS6rpeA2bmhzEg6gWkOwCEoQhhlSwgtCaIr_kD1vCXeRgLS4Q8VNJvkzOfydvdpyR-LldWE-hUvJo0Z5DfSijRvUZ1O8sZSR3saA6Tk30HNAhKVLl0m30cQD5PBDKhe_wS7RI4n5j0RCBusbsoOfeUOgrgzMoLE9nhuxwwzJ2s_uXkxeY8Dxh6RO-b_opoVTg.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:31+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -813,7 +812,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720701362&modal=bet",
    "image": "https://cdn1.telesco.pe/file/u5LNCN3xrLJ1ivCnK1dwXizNFOOsyi1wq5BLvSK4EyimxJmthLLdThFi3QgKypxXvDCh-78DEt7UahR2h0Yl5OsSKFklBFwRb6cBak5aZek_RVpSsulbQA41bkHmydtUirDKSax-vfcNlvNsQkoVbBaqKsQjyWEJTw_IiVSTLeXsosdl5oIfwXmlbHCJ5V_s7slY6tM9SfhyP4Eh9aT8K6NkfbgCM2nInzXUnd_dxUEA658N4M9ttUCtEG2r8JvUarSLXOOCSY3osgz-itLSitVbOeBoJrRN0I-M8BYV_NLfCVkRYM9nhPzJT40rrp0BsRlu-5E_4oLhR6Op-iDkFA.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:31+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -831,7 +830,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720702392&modal=bet",
    "image": "https://cdn1.telesco.pe/file/ulpZTV0fCXRGTFV3tW-fVSlJhpzERKswpvpRa3VOi__3khisNdL9WK-z7G-AnISNPjSXVqLHZ6ZKD_jurN4IozuEbtkVXqGYU4J2s2pGprLmch96ZLd8S89Yj6fUKWJHm13x2CtZYljtXK4FLxCIL0lch1NP388_BC8Eet3nhXVarMfMlFwXY9n4IgWZisY5GHvGlXgej3UrpSjy_0bg_sQE6o9OauO4ZEnJlGt82f4Y2hmn697gZnbNuscxamRO-EEuoMvK8bXhvhkGgOZxTpDWTXjrfkZUUE_PNZBWQOkDm-iaFJ5n6jnKv4dunB4QGAHO5vwxvg1bFyMljbZoGQ.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:31+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -849,7 +848,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720702371&modal=bet",
    "image": "https://cdn1.telesco.pe/file/n0llQtjfG5Lw-m6s7ai0dSdoCzSp76QrdvyrBXzaOJXwa7-4_BBFrFkDyEdpPhCVMsD_sCvBD8GSdTw-w-oZFz8Q0deGv7jSQSVZ-PlG1LoidlhyxMlSYojuXSqum6AiEQjtyZL8lLju9mHCSBAX6XhiImdkzvoVwAkTAxqFfpw6HMrhMNrOGt93MaEJ03Oc4RE1hKQgzIObbQbDALZDxwTL_B8FHk756Y6gUSh4_f5Gv0ls7DBmjumgZoxdKeyzLqQCxGvXymfnEwIERLt1xbTA4lpgrX8DPNdmu-88KoXzzTReKtRKpsZPwF4RsEnZfWjRFzKhPMhz2A0RXG4Npw.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:54+00:00",
+   "oddsChecked": "2027-01-01T06:13:31+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -867,7 +866,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720703216&modal=bet",
    "image": "https://cdn1.telesco.pe/file/vnh0NN4WZ3M2td_xWaM9G1Wy3NybjFip666fEtw5N55OguRO80jZftWM7hcoIo-8KV9oCBjfxKognrfgVW49TtYzSRSliOfE94Lj2wLxXXqa5x91Chblx6ouXFWWbA_tAfy0fnkS0h-PcIhhuE4WBFasXx3PrRyZ5juJfwaf94fwFHQjHvBwPbUA7ixqxTjjCj8yGxJy1z4awpykd0s7qR-YSObpZwfN5oeAdlvJQoS-UmA6dWmD1MAzZ1sueA_esdrpH_JqUVpZ1K-HpoyaXSeiU0nCsRDIPBgXOcognPDaa2rzDMqbp-zR1MjkytnRtSBEI31qeohFXi6euOT3sg.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:55+00:00",
+   "oddsChecked": "2027-01-01T06:13:31+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -885,7 +884,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720707431&modal=bet",
    "image": "https://cdn1.telesco.pe/file/bUSrkbEuoqqElTmFVq1kDHLe7KeV7q69FQpWHwYuWsjtRYJSZZJQ8SoSW6ljxKKC1qZYmOQQSPpCrbL-Frmn0BUUwUAStoX2aEsoIRHkVjO8nbq9svSUPEeJ9J_Kd1wLNmk4u2J4bFh-xGQOTO03bj75JgWmygnqu2pzXMoHiU7LIdZj-Mp0JiB4kzvITnA8vP4i62MFQ8yNzmVCG_pMtiV2F796SZhnjZusRxFTD6zZdEPX8njGStNGfms0hk-xQ-NIuHXg0KeDnynVVAP96nTnw4gwmHjwti2XTS0bVp7_o16E8KWC131OcbZmu90mQ0fCztlwZdy71mCBKenmfA.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:55+00:00",
+   "oddsChecked": "2027-01-01T06:13:31+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -903,7 +902,7 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720713628&modal=bet",
    "image": "https://cdn1.telesco.pe/file/E7t-k39WUs8KQHQEz5pPkzjZw_x779iSMpS5QkP6n7S5fq2TnHglOZIM8E9Q5DFuS7Ro1ctOvr6SIND9o-Zn8vQpuJojZQJg9mcG9eT_KCUFgMk6VCpqyPiKxU066WnoCfH4Es6-vTOTHEeHGBToyKapFQ689b2IBHH6sT8Cub6sKyHyTsjalm7mH-dvWi0m9zzPDW-6mi7nlSx_g7vURmW2Cb7tCF1fDUPb-mswEAJxKprH5MSXHTHMpk39ESL2X9bqPLkxxiGsat1X0wPF_Ms_8PJzSjp_wWdnGvZbLpJvjXs9hOPaLoOkDsSmxMYDQgzxOTqpg8UR0u343dZN9w.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:55+00:00",
+   "oddsChecked": "2027-01-01T06:13:31+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
@@ -921,12 +920,30 @@
    "url": "https://stake.jp/sports/home?iid=sport%3A720717174&modal=bet",
    "image": "https://cdn1.telesco.pe/file/tAcQwJ5ZFL7I0ZJbwM2ULZ8xjbslmCe5nsAOZDpsFyeFzQay84kIf2QqXWRjgKGRPctcNNVPHY6JuR1r5D7U7iCVEl8heJC2l10qgbfO8gd8qmO9V46oL9Wv8J8ik9qWx2Bkuis9574YPXST2O0lp9vbkGX1s2KzABXmhnExvZYSap0LhSr6yHkPRB6RvXCDZevXRgmEeaiCcueukjc9sFCSktBsCmz0uxfNSNKnPyuvH6Z9ldqDTa6fp7HP0m0PH_JhZO0BVczPuezV5g9JP3pfeVNcCK9bTSJ09tvhnPrUUCJWrJi3tXAg28xf0sRA22jO_wbWVsfW6TTaPOR2vA.jpg",
    "sourceName": "Telegram @LowOddSports",
-   "oddsChecked": "2027-01-01T05:52:55+00:00",
+   "oddsChecked": "2027-01-01T06:13:31+00:00",
+   "live": false,
+   "finished": true,
+   "result": "WON"
+  },
+  {
+   "sport": "Other",
+   "event": "Telegram low odds bet",
+   "league": "Low Odds For Wager",
+   "market": "FINISHED",
+   "outcome": "Low odds selection",
+   "odds": null,
+   "starts": "2027-01-01T05:56:48+00:00",
+   "postedAt": "2027-01-01T05:56:48+00:00",
+   "addedAt": "2027-01-01T05:56:48+00:00",
+   "url": "https://stake.jp/sports/home?iid=sport%3A720725967&modal=bet",
+   "image": "https://cdn1.telesco.pe/file/EHZQi8MBp37REKMxNyKJVOczcqxGUOyJHF6bjueK1iEI5cUek1T5C2LzsQs5oepJWNnBEmBvyRcMNFFusY4ghlwnHB223UOq9kU3NEn4LEX6tXpNmUcbKDPxe7RsxFbPVpKlVBXletQLeiKkaUkVkifh1QF-BPDTKNkNak6KCoOsGMSiLy-PMlfAaN1IPxCZcvz9Y3WYS-Uy2IzyLjpk8rwtcvlZz1N08r3T82uicEnYZLq28WBmUNvY5q6EfSurInYBgKcaC7coUcTPtDpQLrQH1PqphXPBMGi-BSDcwRvxmCVFfm0eQkFS8VJYLMRxGEJv5HtdHFamOGnI4gOyqA.jpg",
+   "sourceName": "Telegram @LowOddSports",
+   "oddsChecked": "2027-01-01T06:13:31+00:00",
    "live": false,
    "finished": true,
    "result": "WON"
   }
  ],
- "updatedAt": "2027-01-01T05:52:55+00:00",
- "sourceNote": "Stake low odds 1.01-1.07. Finished results from Telegram @LowOddSports, updated every 5 minutes. Verify odds on stake.jp before betting."
+ "updatedAt": "2027-01-01T06:13:31+00:00",
+ "sourceNote": "Stake low odds 1.01-1.07. Upcoming/live and finished results from Telegram @LowOddSports, updated every 5 minutes. Verify odds on stake.jp before betting."
 }
