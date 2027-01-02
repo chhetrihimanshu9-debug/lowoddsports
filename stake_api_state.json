@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798912583.5090296,
+  "lastRequestAt": 1798914542.759563,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 9,
+  "sportIndex": 10,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -828,6 +828,138 @@
       "sportName": "League of Legends",
       "tournamentId": "lcs-2027-lock-in-t4",
       "tournamentName": "LCS 2027 Lock-In"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "nba",
+      "tournamentName": "NBA"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "wnba",
+      "tournamentName": "WNBA"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "euroleague",
+      "tournamentName": "Euroleague"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "ncaa-regular-season",
+      "tournamentName": "NCAA, Regular Season"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "nbl",
+      "tournamentName": "NBL"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "cba",
+      "tournamentName": "CBA"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "liga-acb",
+      "tournamentName": "Liga ACB"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "serie-a",
+      "tournamentName": "Serie A"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "champions-league",
+      "tournamentName": "Champions League"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "kbl",
+      "tournamentName": "KBL"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "ncaa-division-i-national-championship",
+      "tournamentName": "NCAA Division I National Championship"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "bbl",
+      "tournamentName": "BBL"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "super-league",
+      "tournamentName": "Super League"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "ncaa-division-i-national-championship-women",
+      "tournamentName": "NCAA Division I National Championship, Women"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "ncaa-women-regular-season",
+      "tournamentName": "NCAA Women, Regular Season"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "liga-aba",
+      "tournamentName": "Liga ABA"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "a1",
+      "tournamentName": "A1"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "united-league",
+      "tournamentName": "United League"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "lkl",
+      "tournamentName": "LKL"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "bbl-pokal",
+      "tournamentName": "BBL-Pokal"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "bnxt-league",
+      "tournamentName": "BNXT League"
+    },
+    {
+      "sportId": "basketball",
+      "sportName": "Basketball",
+      "tournamentId": "estonian-latvian-league",
+      "tournamentName": "Estonian-Latvian League"
     }
   ],
   "matchTasks": []
