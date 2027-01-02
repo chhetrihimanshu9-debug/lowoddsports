@@ -174,11 +174,14 @@ $('#tabMy').onclick=()=>{matchF='my';render()};
 function dedupe(list){const fin=new Set(list.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).map(b=>b.url));const seen=new Set();return list.filter(b=>{if(b.finished&&!(b.result==='WON'||b.result==='LOST'))return false;if(!b.finished&&fin.has(b.url))return false;const k=(b.finished?'F':'A')+b.url;if(seen.has(k))return false;seen.add(k);return true})}
 async function fetchJson(u,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
 function cleanList(list){const now=Date.now();return dedupe((list||[]).map(sanitize)).filter(b=>{if(b.available===false||b.isAvailable===false||b.betSlipAvailable===false)return false;if(b.odds&&!(b.odds>=1.01&&b.odds<=1.07))return false;if(String(b.sourceName||'').includes('OddsPapi')){const checked=new Date(b.oddsChecked||b.addedAt||0).getTime();if(!checked||now-checked>8*60*60*1000)return false;const start=new Date(b.starts||0).getTime();if(start&&start<=now)return false;}return true})}
+let latestFeedUpdate=0;
 function apply(d,merge,sourceHint){if(!d||!Array.isArray(d.bets))return false;const incoming=cleanList(d.bets);
  // Replace the source represented by this feed so removed/expired rows do not linger in memory.
  const sources=new Set(incoming.map(b=>b.sourceName||'unknown'));
  bets=merge?cleanList([...incoming,...bets.filter(b=>!sources.has(b.sourceName||'unknown')&&!(sourceHint&&String(b.sourceName||'').startsWith(sourceHint)))]):incoming;
- $('#upd').textContent='Updated '+fmt(d.updatedAt||Date.now());render();return true}
+ const stamp=new Date(d.updatedAt||0).getTime();if(Number.isFinite(stamp)&&stamp>latestFeedUpdate)latestFeedUpdate=stamp;
+ if(latestFeedUpdate)$('#upd').textContent='Latest feed '+fmt(latestFeedUpdate);
+ render();return true}
 let loading=false;
 async function load(){if(loading)return;loading=true;
  // Instant paint from last good endpoint response cached on this phone.
