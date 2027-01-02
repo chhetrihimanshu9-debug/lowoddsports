@@ -63,12 +63,16 @@ function startMs(b){
  return new Date(b.starts).getTime();
 }
 function isPendingResult(b){
- if(b.finished||!String(b.sourceName||'').includes('Telegram'))return false;
- // For Telegram LIVE posts, startMs() is unknown; use the post timestamp as a safe age fallback.
- const t=startMs(b);const fallback=new Date(b.starts||b.postedAt||b.addedAt).getTime();
- const ageFrom=Number.isFinite(t)?t:fallback;if(!Number.isFinite(ageFrom))return false;
- // Telegram LIVE picks are short-form markets; after 2h without a confirmed update, stop showing them as live.
- const hours=2;
+ if(b.finished)return false;
+ const status=String(b.status||b.state||b.matchStatus||'').toLowerCase();
+ if(/finished|ended|complete|completed|settled|cancelled|canceled|closed|abandoned/.test(status))return true;
+ const t=startMs(b);
+ const fallback=new Date(b.starts||b.postedAt||b.addedAt).getTime();
+ const ageFrom=Number.isFinite(t)?t:fallback;
+ if(!Number.isFinite(ageFrom))return false;
+ // Stale picks are removed from Live/Upcoming if no reliable result/status update arrives.
+ const sport=String(b.sport||'').toLowerCase();
+ const hours=String(b.sourceName||'').includes('Telegram')?2:(sport.includes('cricket')?36:8);
  return Date.now()-ageFrom>=hours*3600000;
 }
 function isLiveBet(b){
