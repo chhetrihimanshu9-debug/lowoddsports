@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798906554.0930758,
+  "lastRequestAt": 1798908697.9115834,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 6,
+  "sportIndex": 7,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -798,6 +798,12 @@
       "sportName": "Cricket",
       "tournamentId": "t20-international-srl",
       "tournamentName": "T20 International SRL"
+    },
+    {
+      "sportId": "formula-1",
+      "sportName": "Formula 1",
+      "tournamentId": "formula-1-2027",
+      "tournamentName": "Formula 1 2027"
     }
   ],
   "matchTasks": []
