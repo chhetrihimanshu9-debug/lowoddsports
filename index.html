@@ -187,7 +187,7 @@ async function load(){if(loading)return;loading=true;
   fetchJson('bets.json?t='+Date.now(),6000).then(d=>apply(d,true,'Telegram')).catch(()=>false),
   fetchJson('stake_odds.json?t='+Date.now(),6000).then(d=>apply(d,true,'OddsPapi')).catch(()=>false),
   fetchJson('stake_api.json?t='+Date.now(),6000).then(d=>apply(d,true,'Stake API')).catch(()=>false),
-  fetchJson('https://lowoddsports.netlify.app/.netlify/functions/lowbets',30000).then(d=>{const ok=apply(d,true);if(ok){try{localStorage.setItem('lowodds_cache_v1',JSON.stringify(d))}catch(e){}}return ok}).catch(()=>false)
+  fetchJson('https://lowoddsports.netlify.app/.netlify/functions/lowbets?t='+Date.now(),6000).then(d=>{const ok=apply(d,true);if(ok){try{localStorage.setItem('lowodds_cache_v1',JSON.stringify(d))}catch(e){}}return ok}).catch(()=>false)
  ];
  const res=await Promise.all(jobs);loading=false;
  if(!bets.length&&!res.some(Boolean))$('#list').innerHTML='<p>Bets load nahi ho payi. Page refresh karo.</p>'}
