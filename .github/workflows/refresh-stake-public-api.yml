@@ -1,0 +1,30 @@
+name: Refresh Stake Public API
+on:
+  schedule:
+    - cron: "*/16 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stake-public-api
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch one Stake API request (guarded)
+        env:
+          STAKE_SPORTSBOOK_API_KEY: ${{ secrets.STAKE_SPORTSBOOK_API_KEY }}
+        run: python fetch_stake_public_api.py
+      - name: Save Stake feed and request guard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add stake_api.json stake_api_state.json
+          git diff --cached --quiet || git commit -m "Refresh Stake public API football feed"
+          git push
