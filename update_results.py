@@ -134,6 +134,49 @@ def telegram_upcoming(limit=50,pages=4):
   if len(out)>=limit: break
  return out
 
+
+def public_match_results(bets):
+ """Fetch one public ESPN scoreboard per run, rotating leagues to keep request volume low.
+ Match status/score is informational only; it never settles a bet selection."""
+ leagues=[
+  ("soccer","eng.1"),("basketball","nba"),("hockey","nhl"),("baseball","mlb"),
+  ("football","nfl"),("basketball","wnba"),("soccer","usa.1"),("soccer","esp.1"),
+  ("soccer","ita.1"),("basketball","mens-college-basketball"),("hockey","mens-college-hockey"),
+  ("soccer","uefa.champions")
+ ]
+ slot=int(datetime.now(timezone.utc).timestamp()//300)%len(leagues)
+ sport,league=leagues[slot]
+ url=f"https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard"
+ try:
+  req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
+  data=json.load(urllib.request.urlopen(req,timeout=20))
+ except Exception as e:
+  print("public results unavailable:",type(e).__name__); return
+ def norm(s):
+  return re.sub(r"[^a-z0-9]+","",str(s).lower())
+ events=data.get("events") or []
+ for b in bets:
+  if b.get("finished"): continue
+  event_name=str(b.get("event") or "")
+  parts=re.split(r"\\s+(?:vs\\.?|v)\\s+",event_name,flags=re.I)
+  if len(parts)!=2: continue
+  want={norm(parts[0]),norm(parts[1])}
+  for ev in events:
+   comps=(ev.get("competitions") or [{}])[0]
+   competitors=comps.get("competitors") or []
+   names={norm((c.get("team") or {}).get("displayName") or (c.get("team") or {}).get("name") or "") for c in competitors}
+   if len(want & names)<2: continue
+   status=((ev.get("status") or {}).get("type") or {})
+   state=status.get("state") or ""
+   score=" – ".join(str(c.get("score","")) for c in sorted(competitors,key=lambda x:0 if x.get("homeAway")=="home" else 1))
+   b["publicMatchSource"]="ESPN public scoreboard"
+   b["publicMatchStatus"]=status.get("detail") or status.get("description") or state or "Unknown"
+   b["publicMatchState"]=state
+   if score.strip(" –"): b["publicScore"]=score
+   b["publicResultCheckedAt"]=datetime.now(timezone.utc).isoformat(timespec="seconds")
+   # Deliberately do not assign WON/LOST from the match score.
+   break
+
 if __name__=="__main__":
     try:
         cur=json.load(open("bets.json"))
@@ -157,7 +200,9 @@ if __name__=="__main__":
     # Keep only the latest Telegram upcoming entry per Stake URL; preserve API bets.
     merged={b.get("url"):b for b in keep if b.get("url")}
     for b in upcoming: merged[b.get("url")]=b
-    payload={"bets":list(merged.values())+fin,"updatedAt":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    combined=list(merged.values())+fin
+    public_match_results(combined)
+    payload={"bets":combined,"updatedAt":datetime.now(timezone.utc).isoformat(timespec="seconds"),
      "sourceNote":"Stake low odds 1.01-1.07. Upcoming/live and finished results from Telegram @LowOddSports, updated every 5 minutes. Verify odds on stake.jp before betting."}
     json.dump(payload,open("bets.json","w"),indent=1)
     print("kept",len(keep),"telegram upcoming/live",len(upcoming),"finished",len(fin),"WON",sum(b["result"]=="WON" for b in fin),"LOST",sum(b["result"]=="LOST" for b in fin))
