@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798910522.7319264,
+  "lastRequestAt": 1798912583.5090296,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 8,
+  "sportIndex": 9,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -816,6 +816,18 @@
       "sportName": "CS2",
       "tournamentId": "res-showdown-5-south-america-t10",
       "tournamentName": "RES Showdown 5: South America"
+    },
+    {
+      "sportId": "league-of-legends",
+      "sportName": "League of Legends",
+      "tournamentId": "lec-2027-winter-t3",
+      "tournamentName": "LEC 2027 Winter"
+    },
+    {
+      "sportId": "league-of-legends",
+      "sportName": "League of Legends",
+      "tournamentId": "lcs-2027-lock-in-t4",
+      "tournamentName": "LCS 2027 Lock-In"
     }
   ],
   "matchTasks": []
