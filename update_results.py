@@ -135,7 +135,22 @@ def telegram_upcoming(limit=50,pages=4):
  return out
 
 if __name__=="__main__":
-    try: cur=json.load(open("bets.json")); keep=[b for b in cur.get("bets",[]) if not b.get("finished")]
+    try:
+        cur=json.load(open("bets.json"))
+        now=datetime.now(timezone.utc)
+        keep=[]
+        for b in cur.get("bets",[]):
+            if b.get("finished"): continue
+            # Drop Telegram LIVE posts whose recorded start/post time is over 1 hour old.
+            # Keep API records and genuine upcoming Telegram entries unchanged.
+            if "Telegram" in str(b.get("sourceName","")) and str(b.get("market","")).upper()=="LIVE":
+                try:
+                    stamp=datetime.fromisoformat(str(b.get("starts") or b.get("postedAt") or "").replace("Z","+00:00"))
+                    if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=timezone.utc)
+                    if (now-stamp).total_seconds()>3600: continue
+                except Exception: pass
+            keep.append(b)
+    except Exception: keep=[]
     except Exception: keep=[]
     upcoming=telegram_upcoming()
     fin=telegram_finished()
