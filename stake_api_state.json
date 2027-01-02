@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798919339.0026188,
+  "lastRequestAt": 1798921183.8689754,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 12,
+  "sportIndex": 13,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -984,6 +984,24 @@
       "sportName": "Boxing",
       "tournamentId": "international-matchups",
       "tournamentName": "International Matchups"
+    },
+    {
+      "sportId": "alpine-skiing",
+      "sportName": "Alpine Skiing",
+      "tournamentId": "slalom",
+      "tournamentName": "Slalom"
+    },
+    {
+      "sportId": "alpine-skiing",
+      "sportName": "Alpine Skiing",
+      "tournamentId": "ski-alpine-2026-27",
+      "tournamentName": "Ski Alpine 2026/27"
+    },
+    {
+      "sportId": "alpine-skiing",
+      "sportName": "Alpine Skiing",
+      "tournamentId": "kranjska-gora",
+      "tournamentName": "Kranjska Gora"
     }
   ],
   "matchTasks": []
