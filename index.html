@@ -64,8 +64,10 @@ function startMs(b){
 }
 function isPendingResult(b){
  if(b.finished)return false;
- const status=String(b.status||b.state||b.matchStatus||'').toLowerCase();
- if(/finished|ended|complete|completed|settled|cancelled|canceled|closed|abandoned/.test(status))return true;
+ const status=String(b.status||b.state||b.matchStatus||b.publicMatchState||b.publicMatchStatus||'').toLowerCase();
+ // ESPN uses state=post for a completed fixture. Hide it from active bets,
+ // but keep settlement pending unless the actual selected market result is confirmed.
+ if(/finished|ended|complete|completed|settled|cancelled|canceled|closed|abandoned|\bpost\b/.test(status))return true;
  const market=String(b.market||'').toLowerCase();
  if(/\\b(finished|ended|settled|cancelled|abandoned)\\b/.test(market))return true;
  const t=startMs(b);
