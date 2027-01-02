@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798921183.8689754,
+  "lastRequestAt": 1798923560.7411878,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 13,
+  "sportIndex": 14,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -1002,6 +1002,12 @@
       "sportName": "Alpine Skiing",
       "tournamentId": "kranjska-gora",
       "tournamentName": "Kranjska Gora"
+    },
+    {
+      "sportId": "aussie-rules",
+      "sportName": "Aussie Rules",
+      "tournamentId": "afl",
+      "tournamentName": "AFL"
     }
   ],
   "matchTasks": []
