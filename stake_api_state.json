@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798904440.9882958,
+  "lastRequestAt": 1798906554.0930758,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 5,
+  "sportIndex": 6,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -654,6 +654,150 @@
       "sportName": "GTA VI",
       "tournamentId": "baseball-specials",
       "tournamentName": "Baseball Specials"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "big-bash-league",
+      "tournamentName": "Big Bash League"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "test-series-australia-vs-new-zealand",
+      "tournamentName": "Test Series Australia vs New Zealand"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "test-series-south-africa-vs-england",
+      "tournamentName": "Test Series South Africa vs England"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "odi-series-india-vs-zimbabwe",
+      "tournamentName": "ODI Series India vs Zimbabwe"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "super-smash",
+      "tournamentName": "Super Smash"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "super-smash-women",
+      "tournamentName": "Super Smash, Women"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "d3-trophy-t20",
+      "tournamentName": "D3 Trophy T20"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "indian-premier-league",
+      "tournamentName": "IPL"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "vijay-hazare-trophy",
+      "tournamentName": "Vijay Hazare Trophy"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "the-hundred",
+      "tournamentName": "The Hundred"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "the-hundred-women",
+      "tournamentName": "The Hundred, Women"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "t20-vitality-blast",
+      "tournamentName": "T20 Vitality Blast"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "women-s-world-t20",
+      "tournamentName": "Women's World T20"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "county-championship",
+      "tournamentName": "County Championship"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "t20-world-cup",
+      "tournamentName": "T20 World Cup"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "t20-league",
+      "tournamentName": "T20 League"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "world-cup",
+      "tournamentName": "World Cup"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "test-series-the-ashes",
+      "tournamentName": "Test Series The Ashes"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "oman-d50-league",
+      "tournamentName": "Oman D50 League"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "caribbean-premier-league-srl",
+      "tournamentName": "Caribbean Premier League SRL"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "pakistan-super-league-srl",
+      "tournamentName": "Pakistan Super League SRL"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "premier-league-srl",
+      "tournamentName": "Premier League SRL"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "sa-t20-league-srl",
+      "tournamentName": "SA T20 League SRL"
+    },
+    {
+      "sportId": "cricket",
+      "sportName": "Cricket",
+      "tournamentId": "t20-international-srl",
+      "tournamentName": "T20 International SRL"
     }
   ],
   "matchTasks": []
