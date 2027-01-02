@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798923560.7411878,
+  "lastRequestAt": 1798925278.3079703,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 14,
+  "sportIndex": 15,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -1008,6 +1008,36 @@
       "sportName": "Aussie Rules",
       "tournamentId": "afl",
       "tournamentName": "AFL"
+    },
+    {
+      "sportId": "bandy",
+      "sportName": "Bandy",
+      "tournamentId": "eliteserien",
+      "tournamentName": "Eliteserien"
+    },
+    {
+      "sportId": "bandy",
+      "sportName": "Bandy",
+      "tournamentId": "bandyliiga",
+      "tournamentName": "Bandyliiga"
+    },
+    {
+      "sportId": "bandy",
+      "sportName": "Bandy",
+      "tournamentId": "allsvenskan",
+      "tournamentName": "Allsvenskan"
+    },
+    {
+      "sportId": "bandy",
+      "sportName": "Bandy",
+      "tournamentId": "elitserien",
+      "tournamentName": "Elitserien"
+    },
+    {
+      "sportId": "bandy",
+      "sportName": "Bandy",
+      "tournamentId": "superliga",
+      "tournamentName": "Superliga"
     }
   ],
   "matchTasks": []
