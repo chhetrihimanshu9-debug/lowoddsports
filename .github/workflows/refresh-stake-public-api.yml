@@ -1,5 +1,9 @@
 name: Refresh Stake Public API
 on:
+  push:
+    paths:
+      - "fetch_stake_public_api.py"
+      - ".github/workflows/refresh-stake-public-api.yml"
   schedule:
     - cron: "*/16 * * * *"
   workflow_dispatch:
