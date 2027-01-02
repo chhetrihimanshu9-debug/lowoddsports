@@ -25,7 +25,7 @@ a.bet{color:#fff;font-weight:800}.badge{display:inline-block;padding:2px 9px;bor
 <div class="layout"><aside class="cols">
 <div class="col"><h3>DATE</h3><button class="pill on" data-date="all">All upcoming</button><button class="pill" data-date="live">Live</button><button class="pill" data-date="today">Today</button><button class="pill" data-date="tomorrow">Tomorrow</button><button class="pill" data-date="7d">Next 7 days</button></div>
 <div class="col"><h3>ODDS</h3><button class="pill on" data-band="all">All odds</button><button class="pill" data-band="low">1.01–1.02</button><button class="pill" data-band="mid">1.03–1.04</button><button class="pill" data-band="high">1.05–1.07</button></div>
-<div class="col"><h3>MATCH RESULT</h3><button class="pill" data-match="won">Won</button><button class="pill" data-match="lost">Lost</button></div>
+<div class="col"><h3>MATCH RESULT</h3><button class="pill" data-match="won">Won</button><button class="pill" data-match="lost">Lost</button><button class="pill" data-match="pending">Result pending</button></div>
 </aside><main><nav class="sports" id="sports"></nav><div id="list">Loading latest bets…</div>
 </main></div>
 <script>
@@ -62,13 +62,19 @@ function startMs(b){
  }
  return new Date(b.starts).getTime();
 }
+function isPendingResult(b){
+ if(b.finished||!String(b.sourceName||'').includes('Telegram'))return false;
+ const t=startMs(b);if(isNaN(t))return false;
+ const hours=String(b.sport||'').toLowerCase()==='cricket'?36:12;
+ return Date.now()-t>=hours*3600000;
+}
 function isLiveBet(b){
- if(b.finished)return false;
+ if(b.finished||isPendingResult(b))return false;
  if(b.live||/^LIVE\b/i.test(String(b.market||'')))return true;
  const t=startMs(b);return !isNaN(t)&&t<=Date.now(); // started, not finished
 }
 function dateCat(b){
- if(b.finished)return 'finished';
+ if(b.finished||isPendingResult(b))return 'finished';
  if(isLiveBet(b))return 'live';
  const t=startMs(b);if(isNaN(t))return 'unknown'; // only in All upcoming
  const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();
@@ -81,7 +87,7 @@ function dateCat(b){
 function inBand(b,bd){return bd==='all'||(!!b.odds&&bandOf(b.odds)===bd)} // unknown odds only in All odds
 function inDate(b){return dateF==='all'||dateCat(b)===dateF}
 function counts(){
- const mb=mainBets();const act=mb.filter(b=>!b.finished);
+ const mb=mainBets();const act=mb.filter(b=>!b.finished&&!isPendingResult(b));
  // DATE counts: active bets only, mutually exclusive categories, respecting selected odds band.
  // Unknown/later start times appear only in All upcoming, so Live+Today+Tomorrow+Next7 <= All.
  const dateBase=act.filter(b=>inBand(b,band));
@@ -90,12 +96,12 @@ function counts(){
  document.querySelectorAll('[data-date]').forEach(b=>{b.textContent=labels[b.dataset.date]+' ('+dc[b.dataset.date]+')';b.classList.toggle('on',matchF==='bets'&&dateF===b.dataset.date)});
  $('#tabBets').textContent='Bets ('+act.length+')';$('#tabMy').textContent='My Bets ('+myBets.length+')';$('#tabBets').classList.toggle('on',matchF==='bets');$('#tabMy').classList.toggle('on',matchF==='my');
  // Won/Lost counts respect selected odds band, so they match the results list shown.
- const mc={won:mb.filter(b=>b.finished&&b.result==='WON'&&inBand(b,band)).length,lost:mb.filter(b=>b.finished&&b.result==='LOST'&&inBand(b,band)).length};
- const ml={won:'Won',lost:'Lost'};
+ const mc={won:mb.filter(b=>b.finished&&b.result==='WON'&&inBand(b,band)).length,lost:mb.filter(b=>b.finished&&b.result==='LOST'&&inBand(b,band)).length,pending:mb.filter(b=>isPendingResult(b)&&inBand(b,band)).length};
+ const ml={won:'Won',lost:'Lost',pending:'Result pending'};
  document.querySelectorAll('[data-match]').forEach(b=>{b.textContent=ml[b.dataset.match]+' ('+mc[b.dataset.match]+')';b.classList.toggle('on',matchF===b.dataset.match)});
  // ODDS counts follow the current view: in Bets view, active bets matching the selected
  // DATE category only (finished bets never counted); in Won/Lost view, that result's bets.
- const oddsBase=(matchF==='won'||matchF==='lost')?mb.filter(b=>b.finished&&b.result===matchF.toUpperCase()):act.filter(inDate);
+ const oddsBase=(matchF==='won'||matchF==='lost')?mb.filter(b=>b.finished&&b.result===matchF.toUpperCase()):matchF==='pending'?mb.filter(isPendingResult):act.filter(inDate);
  const bc={all:oddsBase.length,low:oddsBase.filter(b=>inBand(b,'low')).length,mid:oddsBase.filter(b=>inBand(b,'mid')).length,high:oddsBase.filter(b=>inBand(b,'high')).length};
  const bl={all:'All odds',low:'1.01–1.02',mid:'1.03–1.04',high:'1.05–1.07'};
  document.querySelectorAll('[data-band]').forEach(b=>{b.textContent=bl[b.dataset.band]+' ('+bc[b.dataset.band]+')';b.classList.toggle('on',band===b.dataset.band)});
@@ -123,22 +129,22 @@ function renderMy(){
 function render(){counts();if(matchF==='my'){renderMy();return}
  const mb=mainBets();
  // Sport counts and the list use the same pool: current view + selected date + selected odds band.
- const view=mb.filter(b=>{if(matchF!=='bets')return !!b.finished&&b.result===matchF.toUpperCase()&&inBand(b,band);return !b.finished&&inDate(b)&&inBand(b,band)});
+ const view=mb.filter(b=>{if(matchF==='pending')return isPendingResult(b)&&inBand(b,band);if(matchF!=='bets')return !!b.finished&&b.result===matchF.toUpperCase()&&inBand(b,band);return !b.finished&&!isPendingResult(b)&&inDate(b)&&inBand(b,band)});
  if(sport!=='All'&&!view.some(b=>b.sport===sport))sport='All';
  const sports=['All',...new Set(view.map(b=>b.sport))];
  $('#sports').innerHTML=sports.map(s=>`<button class="pill ${s===sport?'on':''}" onclick="sport='${s}';render()">${s} (${s==='All'?view.length:view.filter(b=>b.sport===s).length})</button>`).join('');
  let list=view.filter(b=>sport==='All'||b.sport===sport);
  const dateLabels={all:'Bets — live & upcoming',live:'Live bets',today:'Today — upcoming today',tomorrow:'Tomorrow', '7d':'Next 7 days'};
  if(!list.length){$('#list').innerHTML='<p>'+(matchF!=='bets'?'No finished results yet.':'No bets in '+(dateLabels[dateF]||'this category')+' right now.')+'</p>';return}
- let html=matchF==='bets'?'<h2>'+dateLabels[dateF]+'</h2>':'<h2>Results — finished matches only</h2>',cur='';
+ let html=matchF==='bets'?'<h2>'+dateLabels[dateF]+'</h2>':matchF==='pending'?'<h2>Finished / Result pending — waiting for confirmed result</h2>':'<h2>Results — finished matches only</h2>',cur='';
  viewList=list.sort((a,b)=>a.sport.localeCompare(b.sport)||(a.odds||9)-(b.odds||9));for(let vi=0;vi<viewList.length;vi++){const b=viewList[vi];
   if(b.sport!==cur){cur=b.sport;html+=`<h2>${cur}</h2>`}
   const url=(b.url||'https://stake.jp/sports').replace('stake.com','stake.jp');
-  html+=`<article class="card"><div class="head"><span>${esc(b.sport)} · ${esc(b.league||'')}</span>${b.finished?`<span class="badge ${b.result==='WON'?'won':b.result==='LOST'?'lost':'fin'}">${b.result==='WON'?'✅ WON':b.result==='LOST'?'❌ LOST':'FINISHED'}</span>`:''}<span>${String(b.sourceName||'').includes('Telegram')?'':'Match: '+fmt(b.starts)}</span></div>
+  html+=`<article class="card"><div class="head"><span>${esc(b.sport)} · ${esc(b.league||'')}</span>${b.finished?`<span class="badge ${b.result==='WON'?'won':b.result==='LOST'?'lost':'fin'}">${b.result==='WON'?'✅ WON':b.result==='LOST'?'❌ LOST':'FINISHED'}</span>`:isPendingResult(b)?'<span class="badge pend">⏳ RESULT PENDING</span>':''}<span>${String(b.sourceName||'').includes('Telegram')?'':'Match: '+fmt(b.starts)}</span></div>
   <div class="row"><div><div class="teams">${esc(b.event)}</div><div class="market">${esc(b.market)} · ${esc(b.outcome)}</div>${addedLine(b)}<div class="sub">${b.sourceName||''} · checked ${b.oddsChecked?fmt(b.oddsChecked):''}</div></div>
   <a class="odds" href="${url}" target="_blank" rel="noopener"><b>${b.odds?Number(b.odds).toFixed(2):'LOW'}</b><span>Stake</span></a></div>
   <div class="strip ${b.odds?bandOf(b.odds):'mid'}"><span>${b.odds?'₹1,000 → ₹'+Math.round(1000*b.odds).toLocaleString('en-IN'):'₹1,000 → return on stake.jp'}</span><a class="bet" href="${url}" target="_blank" rel="noopener">BET ON STAKE.JP →</a></div>
-  ${b.finished?'':`<div class="myrow"><input id="amt${vi}" type="number" min="0" inputmode="numeric" placeholder="Stake amount ₹ (optional)"><button class="mybtn ${inMy(b)?'done':''}" onclick="toggleMy(${vi})">${inMy(b)?'✓ In My Bets — tap to remove':'I placed this bet'}</button></div>`}</article>`;
+  ${b.finished||isPendingResult(b)?'':`<div class="myrow"><input id="amt${vi}" type="number" min="0" inputmode="numeric" placeholder="Stake amount ₹ (optional)"><button class="mybtn ${inMy(b)?'done':''}" onclick="toggleMy(${vi})">${inMy(b)?'✓ In My Bets — tap to remove':'I placed this bet'}</button></div>`}</article>`;
  }
  $('#list').innerHTML=html;
 }
