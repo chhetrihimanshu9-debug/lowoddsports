@@ -3,6 +3,10 @@
 name: Update Telegram Results
 
 "on":
+  push:
+    paths:
+      - "update_results.py"
+      - ".github/workflows/update.yml"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
