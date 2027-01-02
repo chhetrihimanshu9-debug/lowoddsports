@@ -31,4 +31,5 @@ jobs:
           git config user.email "41898282+users.noreply.github.com"
           git add stake_api.json stake_api_state.json
           git diff --cached --quiet || git commit -m "Refresh Stake public API football feed"
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git push
