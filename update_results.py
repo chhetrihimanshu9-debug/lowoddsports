@@ -158,7 +158,7 @@ def public_match_results(bets):
  for b in bets:
   if b.get("finished"): continue
   event_name=str(b.get("event") or "")
-  parts=re.split(r"\\s+(?:vs\\.?|v)\\s+",event_name,flags=re.I)
+  parts=re.split(r"\s+(?:vs\.?|v)\s+",event_name,flags=re.I)
   if len(parts)!=2: continue
   want={norm(parts[0]),norm(parts[1])}
   for ev in events:
