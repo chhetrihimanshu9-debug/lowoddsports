@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798895944.2409205,
+  "lastRequestAt": 1798897007.6570048,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,188 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 0,
-  "tournamentTasks": [],
+  "sportIndex": 1,
+  "tournamentTasks": [
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "premier-league",
+      "tournamentName": "Premier League"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "la-liga",
+      "tournamentName": "La Liga"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "serie-a",
+      "tournamentName": "Serie A"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "ligue-1",
+      "tournamentName": "Ligue 1"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "primeira-liga",
+      "tournamentName": "Primeira Liga"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "super-cup",
+      "tournamentName": "Super Cup"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "egypt-cup",
+      "tournamentName": "Egypt Cup"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "a-league",
+      "tournamentName": "A-League"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "saudi-prof-league",
+      "tournamentName": "Saudi Pro League"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "championship",
+      "tournamentName": "Championship"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "league-one",
+      "tournamentName": "League One"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "league-two",
+      "tournamentName": "League Two"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "premiership",
+      "tournamentName": "Premiership"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "serie-b",
+      "tournamentName": "Serie B"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "first-division-a",
+      "tournamentName": "First Division A"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "bundesliga",
+      "tournamentName": "Bundesliga"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "super-lig",
+      "tournamentName": "Super Lig"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "eredivisie",
+      "tournamentName": "Eredivisie"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "coupe-de-france",
+      "tournamentName": "Coupe de France"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "efl-cup",
+      "tournamentName": "EFL Cup"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "copa-del-rey",
+      "tournamentName": "Copa del Rey"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "coppa-italia",
+      "tournamentName": "Coppa Italia"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "taca-de-portugal",
+      "tournamentName": "Taca de Portugal"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "uefa-europa-conference-league",
+      "tournamentName": "UEFA Europa Conference League"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "uefa-champions-league-women",
+      "tournamentName": "UEFA Champions League Women"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "superliga",
+      "tournamentName": "Primera LFP"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "knvb-beker",
+      "tournamentName": "KNVB beker"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "brasileiro-serie-a",
+      "tournamentName": "Brasileiro Serie A"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "liga-mx",
+      "tournamentName": "Primera Division, Apertura"
+    },
+    {
+      "sportId": "soccer",
+      "sportName": "Soccer",
+      "tournamentId": "dfb-pokal",
+      "tournamentName": "DFB Pokal"
+    }
+  ],
   "matchTasks": []
 }
