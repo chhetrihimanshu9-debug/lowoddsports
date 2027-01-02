@@ -1,5 +1,126 @@
 {
-  "lastRequestAt": 0,
-  "tournaments": [],
+  "lastRequestAt": 1798894592.6221025,
+  "tournaments": [
+    {
+      "id": "premier-league",
+      "name": "Premier League"
+    },
+    {
+      "id": "la-liga",
+      "name": "La Liga"
+    },
+    {
+      "id": "serie-a",
+      "name": "Serie A"
+    },
+    {
+      "id": "ligue-1",
+      "name": "Ligue 1"
+    },
+    {
+      "id": "primeira-liga",
+      "name": "Primeira Liga"
+    },
+    {
+      "id": "super-cup",
+      "name": "Super Cup"
+    },
+    {
+      "id": "a-league",
+      "name": "A-League"
+    },
+    {
+      "id": "saudi-prof-league",
+      "name": "Saudi Pro League"
+    },
+    {
+      "id": "league-one",
+      "name": "League One"
+    },
+    {
+      "id": "league-two",
+      "name": "League Two"
+    },
+    {
+      "id": "premiership",
+      "name": "Premiership"
+    },
+    {
+      "id": "serie-b",
+      "name": "Serie B"
+    },
+    {
+      "id": "first-division-a",
+      "name": "First Division A"
+    },
+    {
+      "id": "bundesliga",
+      "name": "Bundesliga"
+    },
+    {
+      "id": "super-lig",
+      "name": "Super Lig"
+    },
+    {
+      "id": "eredivisie",
+      "name": "Eredivisie"
+    },
+    {
+      "id": "major-league-soccer",
+      "name": "MLS"
+    },
+    {
+      "id": "coupe-de-france",
+      "name": "Coupe de France"
+    },
+    {
+      "id": "efl-cup",
+      "name": "EFL Cup"
+    },
+    {
+      "id": "copa-del-rey",
+      "name": "Copa del Rey"
+    },
+    {
+      "id": "coppa-italia",
+      "name": "Coppa Italia"
+    },
+    {
+      "id": "taca-de-portugal",
+      "name": "Taca de Portugal"
+    },
+    {
+      "id": "uefa-europa-conference-league",
+      "name": "UEFA Europa Conference League"
+    },
+    {
+      "id": "uefa-champions-league-women",
+      "name": "UEFA Champions League Women"
+    },
+    {
+      "id": "superliga",
+      "name": "Primera LFP"
+    },
+    {
+      "id": "knvb-beker",
+      "name": "KNVB beker"
+    },
+    {
+      "id": "brasileiro-serie-a",
+      "name": "Brasileiro Serie A"
+    },
+    {
+      "id": "liga-mx",
+      "name": "Primera Division, Apertura"
+    },
+    {
+      "id": "dfb-pokal",
+      "name": "DFB Pokal"
+    },
+    {
+      "id": "uefa-champions-league",
+      "name": "UEFA Champions League"
+    }
+  ],
   "nextIndex": 0
 }
