@@ -88,13 +88,13 @@ function dateCat(b){
  return 'later'; // only in All upcoming
 }
 function inBand(b,bd){return bd==='all'||(!!b.odds&&bandOf(b.odds)===bd)} // unknown odds only in All odds
-function inDate(b){return dateF==='all'||dateCat(b)===dateF}
+function inDate(b){const c=dateCat(b);return dateF==='all'?c!=='live'&&c!=='unknown'&&c!=='finished':c===dateF}
 function counts(){
  const mb=mainBets();const act=mb.filter(b=>!b.finished&&!isPendingResult(b));
  // DATE counts: active bets only, mutually exclusive categories, respecting selected odds band.
  // Unknown/later start times appear only in All upcoming, so Live+Today+Tomorrow+Next7 <= All.
  const dateBase=act.filter(b=>inBand(b,band));
- const dc={all:dateBase.length,live:dateBase.filter(b=>dateCat(b)==='live').length,today:dateBase.filter(b=>dateCat(b)==='today').length,tomorrow:dateBase.filter(b=>dateCat(b)==='tomorrow').length,'7d':dateBase.filter(b=>dateCat(b)==='7d').length};
+ const dc={all:dateBase.filter(b=>!['live','unknown','finished'].includes(dateCat(b))).length,live:dateBase.filter(b=>dateCat(b)==='live').length,today:dateBase.filter(b=>dateCat(b)==='today').length,tomorrow:dateBase.filter(b=>dateCat(b)==='tomorrow').length,'7d':dateBase.filter(b=>dateCat(b)==='7d').length};
  const labels={all:'All upcoming',live:'Live',today:'Today',tomorrow:'Tomorrow','7d':'Next 7 days'};
  document.querySelectorAll('[data-date]').forEach(b=>{b.textContent=labels[b.dataset.date]+' ('+dc[b.dataset.date]+')';b.classList.toggle('on',matchF==='bets'&&dateF===b.dataset.date)});
  $('#tabBets').textContent='Bets ('+act.length+')';$('#tabMy').textContent='My Bets ('+myBets.length+')';$('#tabBets').classList.toggle('on',matchF==='bets');$('#tabMy').classList.toggle('on',matchF==='my');
