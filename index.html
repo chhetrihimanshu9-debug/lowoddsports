@@ -67,8 +67,8 @@ function isPendingResult(b){
  // For Telegram LIVE posts, startMs() is unknown; use the post timestamp as a safe age fallback.
  const t=startMs(b);const fallback=new Date(b.starts||b.postedAt||b.addedAt).getTime();
  const ageFrom=Number.isFinite(t)?t:fallback;if(!Number.isFinite(ageFrom))return false;
- // Telegram LIVE picks are short-form markets; after 12h without a confirmed update, stop showing them as live.
- const hours=12;
+ // Telegram LIVE picks are short-form markets; after 2h without a confirmed update, stop showing them as live.
+ const hours=2;
  return Date.now()-ageFrom>=hours*3600000;
 }
 function isLiveBet(b){
