@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798914542.759563,
+  "lastRequestAt": 1798917275.5928006,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 10,
+  "sportIndex": 11,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -960,6 +960,24 @@
       "sportName": "Basketball",
       "tournamentId": "estonian-latvian-league",
       "tournamentName": "Estonian-Latvian League"
+    },
+    {
+      "sportId": "mma",
+      "sportName": "MMA",
+      "tournamentId": "ufc-fight-night-cortes-acosta-vs-walker",
+      "tournamentName": "UFC Fight Night: Bonfim vs. Brady"
+    },
+    {
+      "sportId": "mma",
+      "sportName": "MMA",
+      "tournamentId": "ufc-336-van-vs-kape",
+      "tournamentName": "UFC 336: Van vs. Kape"
+    },
+    {
+      "sportId": "mma",
+      "sportName": "MMA",
+      "tournamentId": "ufc-fight-night-salkilld-vs-saint-denis",
+      "tournamentName": "UFC Fight Night: Salkilld vs. Saint Denis"
     }
   ],
   "matchTasks": []
