@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch verified Stake-only odds from OddsPapi v4 into stake_odds.json.
 
-The workflow polls every 5 minutes and checks up to 10 upcoming fixtures.
+The workflow polls every 20 minutes and checks one upcoming fixture to stay within the API request quota.
 Only active, unsuspended Stake prices from 1.01 through 1.07 are published.
 The API key is read only from the ODDSPAPI_KEY environment variable.
 """
@@ -16,7 +16,7 @@ import requests
 BASE = "https://api.oddspapi.io/v4"
 KEY = os.environ.get("ODDSPAPI_KEY", "").strip()
 OUT = "stake_odds.json"
-MAX_FIXTURES = 10
+MAX_FIXTURES = 1
 MIN_ODDS, MAX_ODDS = 1.01, 1.07
 
 def api(path, **params):
