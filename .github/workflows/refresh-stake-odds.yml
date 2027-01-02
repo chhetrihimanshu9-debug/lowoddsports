@@ -1,9 +1,9 @@
 name: Refresh Stake Odds
 
 on:
+  # Scheduled polling is paused because OddsPapi returned HTTP 429 (monthly quota exhausted).
+  # Re-enable the 6-hour schedule after the quota resets.
   workflow_dispatch:
-  schedule:
-    - cron: "0 */6 * * *"
 
 permissions:
   contents: write
@@ -37,4 +37,5 @@ jobs:
           git config user.email "41898282+users.noreply.github.com"
           git add stake_odds.json
           git commit -m "Refresh Stake odds feed"
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git push
