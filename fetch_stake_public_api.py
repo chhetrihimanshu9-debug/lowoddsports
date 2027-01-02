@@ -1,72 +1,173 @@
 #!/usr/bin/env python3
-"""Stake public Sportsbook API poller. Hard cap: one request every 16 minutes."""
+"""Stake public Sportsbook API poller. One request maximum every 16 minutes."""
 import json, os, time, urllib.request
 from datetime import datetime, timezone
-BASE="https://sportsbook-api.stake.com"; STATE="stake_api_state.json"; OUT="stake_api.json"; MIN_GAP=16*60; NOW=time.time()
-def iso(): return datetime.now(timezone.utc).isoformat(timespec="seconds")
-def load(p,d):
+
+BASE = "https://sportsbook-api.stake.com"
+STATE, OUT = "stake_api_state.json", "stake_api.json"
+MIN_GAP, NOW = 16 * 60, time.time()
+
+def iso():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+def load(path, default):
     try:
-        with open(p,encoding="utf-8") as f: return json.load(f)
-    except (OSError,ValueError): return d
-def save(p,d):
-    with open(p,"w",encoding="utf-8") as f: json.dump(d,f,ensure_ascii=False,indent=2)
-state=load(STATE,{"lastRequestAt":0,"tournaments":[],"nextIndex":0})
-existing=load(OUT,{"bets":[]})
-if NOW-float(state.get("lastRequestAt") or 0)<MIN_GAP:
-    print("Stake API guard: skipped; minimum 16 minutes between requests."); raise SystemExit(0)
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+def save(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+state = load(STATE, {
+    "lastRequestAt": 0, "sports": [], "sportIndex": 0,
+    "tournamentTasks": [], "matchTasks": []
+})
+existing = load(OUT, {"bets": []})
+
+if NOW - float(state.get("lastRequestAt") or 0) < MIN_GAP:
+    print("Stake API guard: skipped; minimum 16 minutes between requests.")
+    raise SystemExit(0)
+
 def get(path):
-    headers={"User-Agent":"LowOddSports/1.0"}
-    key=os.environ.get("STAKE_SPORTSBOOK_API_KEY","").strip()
-    if key: headers["X-API-Key"]=key
-    req=urllib.request.Request(BASE+path,headers=headers)
-    with urllib.request.urlopen(req,timeout=25) as response:
-        body=json.loads(response.read().decode("utf-8"))
-        print("Stake API remaining quota:",response.headers.get("X-RateLimit-Remaining","not supplied"))
+    headers = {"User-Agent": "LowOddSports/1.0"}
+    key = os.environ.get("STAKE_SPORTSBOOK_API_KEY", "").strip()
+    if key:
+        headers["X-API-Key"] = key
+    req = urllib.request.Request(BASE + path, headers=headers)
+    with urllib.request.urlopen(req, timeout=25) as response:
+        body = json.loads(response.read().decode("utf-8"))
+        print("Stake API remaining quota:", response.headers.get("X-RateLimit-Remaining", "not supplied"))
         return body
-tournaments=state.get("tournaments") or []
-if not tournaments:
-    data=get("/en/sports/football/tournaments?limit=30&offset=0")
-    rows=data.get("data",[]) if isinstance(data,dict) else []
-    tournaments=[{"id":x.get("id"),"name":x.get("name") or "Football"} for x in rows if isinstance(x,dict) and x.get("id")]
-    state.update({"tournaments":tournaments,"nextIndex":0,"lastRequestAt":NOW}); save(STATE,state)
-    print("Football tournaments discovered:",len(tournaments)); raise SystemExit(0)
-idx=int(state.get("nextIndex",0))%len(tournaments); tournament=tournaments[idx]
-data=get(f"/en/sports/football/tournaments/{tournament['id']}/matches?limit=30&offset=0")
-fixtures=data.get("data",[]) if isinstance(data,dict) else []; bets=[]
-def walk(obj,fixture,market=""):
-    if isinstance(obj,dict):
-        label=str(obj.get("name") or obj.get("label") or obj.get("title") or market or "Selection")
-        price=None
-        for k in ("odds","decimalOdds","price","odd"):
-            try:
-                p=float(obj.get(k))
-                if 1.0<p<1000: price=p; break
-            except (TypeError,ValueError): pass
-        available=obj.get("available",obj.get("isAvailable",obj.get("active",True)))
-        if price is not None and available is not False and 1.01<=price<=1.07:
-            comp=fixture.get("competitors") or fixture.get("participants") or []
-            names=[str(x.get("name") or x.get("shortName")) for x in comp if isinstance(x,dict)] if isinstance(comp,list) else []
-            event=str(fixture.get("name") or fixture.get("eventName") or fixture.get("title") or (" vs ".join(names) if names else "Football match"))
-            start=fixture.get("startTime") or fixture.get("startsAt") or fixture.get("startAt")
-            status=str(fixture.get("status") or fixture.get("state") or "").lower()
-            live=any(x in status for x in ("live","inplay","in_play")) or fixture.get("isLive") is True
-            url=fixture.get("url") or fixture.get("path") or "https://stake.jp/sports/football"
-            if str(url).startswith("/"): url="https://stake.jp"+str(url)
-            url=str(url).replace("stake.com","stake.jp")
-            bets.append({"sport":"Football","event":event,"league":tournament.get("name") or "Football",
-                "market":market or "Stake market","outcome":label,"odds":round(price,3),"starts":start,
-                "url":url,"sourceName":"Stake API","oddsChecked":iso(),"addedAt":iso(),"live":bool(live)})
-        for k,v in obj.items():
-            if isinstance(v,(dict,list)): walk(v,fixture,label if k.lower() in ("offers","markets","market","selections") else market)
-    elif isinstance(obj,list):
-        for x in obj: walk(x,fixture,market)
-for fixture in fixtures:
-    if isinstance(fixture,dict): walk(fixture,fixture)
-others=[b for b in existing.get("bets",[]) if b.get("sourceName")!="Stake API"]
-seen=set(); clean=[]
-for b in bets:
-    k=(b.get("url"),b.get("market"),b.get("outcome"),b.get("odds"))
-    if k not in seen: seen.add(k); clean.append(b)
-state["lastRequestAt"]=NOW; state["nextIndex"]=(idx+1)%len(tournaments); save(STATE,state)
-save(OUT,{"bets":others+clean,"updatedAt":iso(),"sourceNote":"Official Stake public sportsbook API; football tournament rotation; max one request per 16 minutes."})
-print("Tournament:",tournament.get("name"),"| matches:",len(fixtures),"| matching low odds:",len(clean))
+
+def rows(data):
+    return data.get("data", []) if isinstance(data, dict) else []
+
+sports = state.get("sports") or []
+tournament_tasks = state.get("tournamentTasks") or []
+match_tasks = state.get("matchTasks") or []
+bets = []
+
+# Discover every available sport/esport once, then rotate through every sport and tournament.
+if not sports:
+    data = get("/en/sports?limit=30&offset=0")
+    sports = [
+        {"id": x.get("id"), "name": x.get("name") or x.get("id"), "type": x.get("type", "sport")}
+        for x in rows(data) if isinstance(x, dict) and x.get("id")
+    ]
+    state.update({
+        "sports": sports, "sportIndex": 0,
+        "tournamentTasks": [], "matchTasks": [],
+        "lastRequestAt": NOW
+    })
+    save(STATE, state)
+    print("Sports discovered:", len(sports))
+    raise SystemExit(0)
+
+# First, discover tournaments for each sport (one API call per workflow run).
+sport_index = int(state.get("sportIndex", 0))
+if sport_index < len(sports):
+    sport = sports[sport_index]
+    data = get(f"/en/sports/{sport['id']}/tournaments?limit=30&offset=0")
+    found = [
+        {"sportId": sport["id"], "sportName": sport["name"],
+         "tournamentId": t.get("id"), "tournamentName": t.get("name") or "Tournament"}
+        for t in rows(data) if isinstance(t, dict) and t.get("id")
+    ]
+    tournament_tasks.extend(found)
+    state.update({
+        "sportIndex": sport_index + 1,
+        "tournamentTasks": tournament_tasks,
+        "lastRequestAt": NOW
+    })
+    save(STATE, state)
+    print("Tournaments discovered for", sport["name"], ":", len(found))
+    raise SystemExit(0)
+
+# Then fetch one tournament's matches/markets on each allowed request.
+if tournament_tasks:
+    task = tournament_tasks.pop(0)
+    data = get(
+        f"/en/sports/{task['sportId']}/tournaments/{task['tournamentId']}/matches"
+        "?limit=30&offset=0"
+    )
+    fixtures = rows(data)
+
+    def walk(obj, fixture, sport_name, tournament_name, market=""):
+        if isinstance(obj, dict):
+            label = str(obj.get("name") or obj.get("label") or obj.get("title") or market or "Selection")
+            price = None
+            for key in ("odds", "decimalOdds", "price", "odd"):
+                try:
+                    value = float(obj.get(key))
+                    if 1.0 < value < 1000:
+                        price = value
+                        break
+                except (TypeError, ValueError):
+                    pass
+            available = obj.get("available", obj.get("isAvailable", obj.get("active", True)))
+            if price is not None and available is not False and 1.01 <= price <= 1.07:
+                competitors = fixture.get("competitors") or fixture.get("participants") or []
+                names = [
+                    str(x.get("name") or x.get("shortName"))
+                    for x in competitors if isinstance(x, dict)
+                ] if isinstance(competitors, list) else []
+                event = str(
+                    fixture.get("name") or fixture.get("eventName") or fixture.get("title")
+                    or (" vs ".join(names) if names else f"{sport_name} event")
+                )
+                start = fixture.get("startTime") or fixture.get("startsAt") or fixture.get("startAt")
+                status = str(fixture.get("status") or fixture.get("state") or "").lower()
+                live = any(x in status for x in ("live", "inplay", "in_play")) or fixture.get("isLive") is True
+                path = fixture.get("url") or fixture.get("path") or f"/sports/{task['sportId']}"
+                url = "https://stake.jp" + path if str(path).startswith("/") else str(path)
+                url = url.replace("stake.com", "stake.jp")
+                bets.append({
+                    "sport": sport_name, "event": event, "league": tournament_name,
+                    "market": market or "Stake market", "outcome": label,
+                    "odds": round(price, 3), "starts": start, "url": url,
+                    "sourceName": "Stake API", "oddsChecked": iso(),
+                    "addedAt": iso(), "live": bool(live)
+                })
+            for key, value in obj.items():
+                if isinstance(value, (dict, list)):
+                    next_market = label if key.lower() in ("offers", "markets", "market", "selections") else market
+                    walk(value, fixture, sport_name, tournament_name, next_market)
+        elif isinstance(obj, list):
+            for value in obj:
+                walk(value, fixture, sport_name, tournament_name, market)
+
+    for fixture in fixtures:
+        if isinstance(fixture, dict):
+            walk(fixture, fixture, task["sportName"], task["tournamentName"])
+
+    # Preserve other sources and replace only Stake API rows.
+    others = [b for b in existing.get("bets", []) if b.get("sourceName") != "Stake API"]
+    seen, clean = set(), []
+    for bet in bets:
+        key = (bet.get("url"), bet.get("market"), bet.get("outcome"), bet.get("odds"))
+        if key not in seen:
+            seen.add(key)
+            clean.append(bet)
+    # Keep prior Stake rows from other tournaments until their next refresh.
+    previous = [
+        b for b in existing.get("bets", [])
+        if b.get("sourceName") == "Stake API"
+        and b.get("league") != task["tournamentName"]
+    ]
+    save(OUT, {
+        "bets": others + previous + clean,
+        "updatedAt": iso(),
+        "sourceNote": "Stake public API; all listed sports and esports; one request per 16 minutes."
+    })
+    state.update({"tournamentTasks": tournament_tasks, "lastRequestAt": NOW})
+    save(STATE, state)
+    print("Sport:", task["sportName"], "| tournament:", task["tournamentName"],
+          "| matches:", len(fixtures), "| matching low odds:", len(clean))
+    raise SystemExit(0)
+
+state["lastRequestAt"] = NOW
+save(STATE, state)
+print("No tournament tasks remain; no API request made.")
