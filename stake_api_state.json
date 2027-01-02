@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798902011.803872,
+  "lastRequestAt": 1798904440.9882958,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 4,
+  "sportIndex": 5,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -606,6 +606,54 @@
       "sportName": "Tennis",
       "tournamentId": "srl-winter-invitational-funchal-por",
       "tournamentName": "SRL Winter Invitational Funchal, POR"
+    },
+    {
+      "sportId": "specials",
+      "sportName": "GTA VI",
+      "tournamentId": "oscars",
+      "tournamentName": "Oscars"
+    },
+    {
+      "sportId": "specials",
+      "sportName": "GTA VI",
+      "tournamentId": "australian-federal-election-winner",
+      "tournamentName": "Australian Federal Election - Winner"
+    },
+    {
+      "sportId": "specials",
+      "sportName": "GTA VI",
+      "tournamentId": "san-remo-festival",
+      "tournamentName": "San Remo Festival"
+    },
+    {
+      "sportId": "specials",
+      "sportName": "GTA VI",
+      "tournamentId": "uk-politics-london-mayoral-election",
+      "tournamentName": "UK Politics - London Mayoral Election"
+    },
+    {
+      "sportId": "specials",
+      "sportName": "GTA VI",
+      "tournamentId": "us-politics",
+      "tournamentName": "US Politics"
+    },
+    {
+      "sportId": "specials",
+      "sportName": "GTA VI",
+      "tournamentId": "uk-politics",
+      "tournamentName": "UK Politics"
+    },
+    {
+      "sportId": "specials",
+      "sportName": "GTA VI",
+      "tournamentId": "golden-globe-awards",
+      "tournamentName": "Golden Globe Awards"
+    },
+    {
+      "sportId": "specials",
+      "sportName": "GTA VI",
+      "tournamentId": "baseball-specials",
+      "tournamentName": "Baseball Specials"
     }
   ],
   "matchTasks": []
