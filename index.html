@@ -64,9 +64,11 @@ function startMs(b){
 }
 function isPendingResult(b){
  if(b.finished||!String(b.sourceName||'').includes('Telegram'))return false;
- const t=startMs(b);if(isNaN(t))return false;
+ // For Telegram LIVE posts, startMs() is unknown; use the post timestamp as a safe age fallback.
+ const t=startMs(b);const fallback=new Date(b.starts||b.postedAt||b.addedAt).getTime();
+ const ageFrom=Number.isFinite(t)?t:fallback;if(!Number.isFinite(ageFrom))return false;
  const hours=String(b.sport||'').toLowerCase()==='cricket'?36:12;
- return Date.now()-t>=hours*3600000;
+ return Date.now()-ageFrom>=hours*3600000;
 }
 function isLiveBet(b){
  if(b.finished||isPendingResult(b))return false;
