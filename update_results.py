@@ -194,7 +194,6 @@ if __name__=="__main__":
                 except Exception: pass
             keep.append(b)
     except Exception: keep=[]
-    except Exception: keep=[]
     upcoming=telegram_upcoming()
     fin=telegram_finished()
     # Keep only the latest Telegram upcoming entry per Stake URL; preserve API bets.
