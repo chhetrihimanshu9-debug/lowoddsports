@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798897007.6570048,
+  "lastRequestAt": 1798898556.8786225,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 1,
+  "sportIndex": 2,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -456,6 +456,30 @@
       "sportName": "Soccer",
       "tournamentId": "dfb-pokal",
       "tournamentName": "DFB Pokal"
+    },
+    {
+      "sportId": "american-football",
+      "sportName": "American Football",
+      "tournamentId": "nfl",
+      "tournamentName": "NFL"
+    },
+    {
+      "sportId": "american-football",
+      "sportName": "American Football",
+      "tournamentId": "ncaa-division-i-fbs-post-season",
+      "tournamentName": "NCAA Division I, FBS Post Season"
+    },
+    {
+      "sportId": "american-football",
+      "sportName": "American Football",
+      "tournamentId": "cfl",
+      "tournamentName": "CFL"
+    },
+    {
+      "sportId": "american-football",
+      "sportName": "American Football",
+      "tournamentId": "nfl-draft",
+      "tournamentName": "NFL Draft"
     }
   ],
   "matchTasks": []
