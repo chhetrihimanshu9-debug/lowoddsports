@@ -193,6 +193,12 @@ if tournament_tasks:
         "updatedAt": iso(),
         "sourceNote": "Stake public API; all listed sports and esports; one request per 16 minutes."
     })
+    # Once the current pass has visited every discovered tournament, restart
+    # the sport discovery cycle so newly listed tournaments are picked up too.
+    next_sport_index = int(state.get("sportIndex", 0))
+    if not tournament_tasks and next_sport_index >= len(sports):
+        state["sportIndex"] = 0
+        print("Completed tournament pass; restarting all-sports discovery cycle.")
     state.update({"tournamentTasks": tournament_tasks, "lastRequestAt": NOW})
     save(STATE, state)
     print("Sport:", task["sportName"], "| tournament:", task["tournamentName"],
