@@ -177,7 +177,7 @@ function cleanList(list){const now=Date.now();return dedupe((list||[]).map(sanit
 function apply(d,merge,sourceHint){if(!d||!Array.isArray(d.bets))return false;const incoming=cleanList(d.bets);
  // Replace the source represented by this feed so removed/expired rows do not linger in memory.
  const sources=new Set(incoming.map(b=>b.sourceName||'unknown'));
- bets=merge?cleanList([...bets.filter(b=>!sources.has(b.sourceName||'unknown')&&!(sourceHint&&String(b.sourceName||'').startsWith(sourceHint))),...incoming]):incoming;
+ bets=merge?cleanList([...incoming,...bets.filter(b=>!sources.has(b.sourceName||'unknown')&&!(sourceHint&&String(b.sourceName||'').startsWith(sourceHint)))]):incoming;
  $('#upd').textContent='Updated '+fmt(d.updatedAt||Date.now());render();return true}
 let loading=false;
 async function load(){if(loading)return;loading=true;
