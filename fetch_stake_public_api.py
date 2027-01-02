@@ -52,18 +52,46 @@ bets = []
 
 # Discover every available sport/esport once, then rotate through every sport and tournament.
 if not sports:
-    data = get("/en/sports?limit=30&offset=0")
-    sports = [
-        {"id": x.get("id"), "name": x.get("name") or x.get("id"), "type": x.get("type", "sport")}
-        for x in rows(data) if isinstance(x, dict) and x.get("id")
-    ]
-    state.update({
-        "sports": sports, "sportIndex": 0,
-        "tournamentTasks": [], "matchTasks": [],
-        "lastRequestAt": NOW
-    })
+    # Discover sports once. Older saved state may contain a working football
+    # tournament list; preserve it as a safe fallback if the sports index is empty.
+    legacy_tournaments = state.get("tournaments") or []
+    try:
+        data = get("/en/sports?limit=30&offset=0")
+        sports = [
+            {"id": x.get("id"), "name": x.get("name") or x.get("id"), "type": x.get("type", "sport")}
+            for x in rows(data) if isinstance(x, dict) and x.get("id")
+        ]
+    except Exception as exc:
+        print("All-sports discovery failed:", type(exc).__name__, str(exc)[:250])
+        sports = []
+    if sports:
+        state.update({
+            "sports": sports, "sportIndex": 0,
+            "tournamentTasks": [], "matchTasks": [],
+            "lastRequestAt": NOW
+        })
+        save(STATE, state)
+        print("Sports discovered:", len(sports))
+        raise SystemExit(0)
+    if legacy_tournaments:
+        state.update({
+            "sports": [{"id": "football", "name": "Football", "type": "sport"}],
+            "sportIndex": 1,
+            "tournamentTasks": [
+                {"sportId": "football", "sportName": "Football",
+                 "tournamentId": t.get("id"), "tournamentName": t.get("name") or "Football"}
+                for t in legacy_tournaments if isinstance(t, dict) and t.get("id")
+            ],
+            "tournaments": [],
+            "lastRequestAt": NOW
+        })
+        save(STATE, state)
+        print("All-sports index unavailable; migrated saved football tournaments as fallback:",
+              len(state["tournamentTasks"]))
+        raise SystemExit(0)
+    state["lastRequestAt"] = NOW
     save(STATE, state)
-    print("Sports discovered:", len(sports))
+    print("No sports returned and no legacy tournament list available; waiting for next scheduled run.")
     raise SystemExit(0)
 
 # First, discover tournaments for each sport (one API call per workflow run).
