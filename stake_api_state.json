@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798894592.6221025,
+  "lastRequestAt": 1798895944.2409205,
   "tournaments": [
     {
       "id": "premier-league",
@@ -122,5 +122,160 @@
       "name": "UEFA Champions League"
     }
   ],
-  "nextIndex": 0
+  "nextIndex": 0,
+  "sports": [
+    {
+      "id": "soccer",
+      "name": "Soccer",
+      "type": "sport"
+    },
+    {
+      "id": "american-football",
+      "name": "American Football",
+      "type": "sport"
+    },
+    {
+      "id": "baseball",
+      "name": "Baseball",
+      "type": "sport"
+    },
+    {
+      "id": "tennis",
+      "name": "Tennis",
+      "type": "sport"
+    },
+    {
+      "id": "specials",
+      "name": "GTA VI",
+      "type": "sport"
+    },
+    {
+      "id": "cricket",
+      "name": "Cricket",
+      "type": "sport"
+    },
+    {
+      "id": "formula-1",
+      "name": "Formula 1",
+      "type": "sport"
+    },
+    {
+      "id": "counter-strike",
+      "name": "CS2",
+      "type": "esport"
+    },
+    {
+      "id": "league-of-legends",
+      "name": "League of Legends",
+      "type": "esport"
+    },
+    {
+      "id": "basketball",
+      "name": "Basketball",
+      "type": "sport"
+    },
+    {
+      "id": "mma",
+      "name": "MMA",
+      "type": "sport"
+    },
+    {
+      "id": "boxing",
+      "name": "Boxing",
+      "type": "sport"
+    },
+    {
+      "id": "alpine-skiing",
+      "name": "Alpine Skiing",
+      "type": "sport"
+    },
+    {
+      "id": "aussie-rules",
+      "name": "Aussie Rules",
+      "type": "sport"
+    },
+    {
+      "id": "bandy",
+      "name": "Bandy",
+      "type": "sport"
+    },
+    {
+      "id": "biathlon",
+      "name": "Biathlon",
+      "type": "sport"
+    },
+    {
+      "id": "call-of-duty",
+      "name": "Call of Duty",
+      "type": "esport"
+    },
+    {
+      "id": "cross-country",
+      "name": "Cross-Country",
+      "type": "sport"
+    },
+    {
+      "id": "counter-strike-2-duels",
+      "name": "CS2 Duels",
+      "type": "esport"
+    },
+    {
+      "id": "cycling",
+      "name": "Cycling",
+      "type": "sport"
+    },
+    {
+      "id": "darts",
+      "name": "Darts",
+      "type": "sport"
+    },
+    {
+      "id": "ecricket",
+      "name": "eCricket",
+      "type": "esport"
+    },
+    {
+      "id": "floorball",
+      "name": "Floorball",
+      "type": "sport"
+    },
+    {
+      "id": "futsal",
+      "name": "Futsal",
+      "type": "sport"
+    },
+    {
+      "id": "golf",
+      "name": "Golf",
+      "type": "sport"
+    },
+    {
+      "id": "gaelic-football",
+      "name": "Gaelic Football",
+      "type": "sport"
+    },
+    {
+      "id": "handball",
+      "name": "Handball",
+      "type": "sport"
+    },
+    {
+      "id": "ice-hockey",
+      "name": "Ice Hockey",
+      "type": "sport"
+    },
+    {
+      "id": "indy-racing",
+      "name": "Indy Racing",
+      "type": "sport"
+    },
+    {
+      "id": "gaelic-hurling",
+      "name": "Gaelic Hurling",
+      "type": "sport"
+    }
+  ],
+  "sportIndex": 0,
+  "tournamentTasks": [],
+  "matchTasks": []
 }
