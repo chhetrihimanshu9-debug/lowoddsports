@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798917275.5928006,
+  "lastRequestAt": 1798919339.0026188,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 11,
+  "sportIndex": 12,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -978,6 +978,12 @@
       "sportName": "MMA",
       "tournamentId": "ufc-fight-night-salkilld-vs-saint-denis",
       "tournamentName": "UFC Fight Night: Salkilld vs. Saint Denis"
+    },
+    {
+      "sportId": "boxing",
+      "sportName": "Boxing",
+      "tournamentId": "international-matchups",
+      "tournamentName": "International Matchups"
     }
   ],
   "matchTasks": []
