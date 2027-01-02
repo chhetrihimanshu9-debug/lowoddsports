@@ -65,11 +65,15 @@ function startMs(b){
 function isPendingResult(b){
  if(b.finished)return false;
  const status=String(b.status||b.state||b.matchStatus||b.publicMatchState||b.publicMatchStatus||'').toLowerCase();
+ if(/live|inplay|in_play/.test(status)||b.live===true)return false;
  // ESPN uses state=post for a completed fixture. Hide it from active bets,
  // but keep settlement pending unless the actual selected market result is confirmed.
  if(/finished|ended|complete|completed|settled|cancelled|canceled|closed|abandoned|\bpost\b/.test(status))return true;
  const market=String(b.market||'').toLowerCase();
  if(/\\b(finished|ended|settled|cancelled|abandoned)\\b/.test(market))return true;
+ // Start-time age is only a stale fallback for Telegram posts; a long-running
+ // live event from a sportsbook API must not be marked ended just because 1h passed.
+ if(!String(b.sourceName||'').includes('Telegram'))return false;
  const t=startMs(b);
  const fallback=new Date(b.starts||b.postedAt||b.addedAt).getTime();
  const ageFrom=Number.isFinite(t)?t:fallback;
@@ -135,7 +139,7 @@ function renderMy(){
   html+=`<article class="card"><div class="head"><span>${esc(m.sport||'')} · ${esc(m.league||'')}</span>${badge}<span>${m.starts&&!String(m.sourceName||'').includes('Telegram')?'Match: '+fmt(m.starts):''}</span></div>
   <div class="row"><div><div class="teams">${esc(m.event)}</div><div class="market">${esc(m.market||'')} · ${esc(m.outcome||'')}</div>${addedLine(m)}</div>
   <a class="odds" href="${esc(m.url||'https://stake.jp/sports')}" target="_blank" rel="noopener"><b>${m.odds?Number(m.odds).toFixed(2):'LOW'}</b><span>Stake</span></a></div>
-  <div class="betdetails"><div>Selection<b>${esc(m.outcome||'—')}</b></div><div>Market<b>${esc(m.market||'—')}</b></div><div>Stake<b>${m.amount?'₹'+Number(m.amount).toLocaleString('en-IN'):'Not entered'}</b></div><div class="pay">${r==='WON'||r==='LOST'?'Payout':'Potential payout'}<b>${payout?'₹'+payout.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</b></div></div>
+  <div class="betdetails"><div>Selection<b>${esc(m.outcome||'—')}</b></div><div>Market<b>${esc(m.market||'—')}</b></div><div>Stake<b>${m.amount?'₹'+Number(m.amount).toLocaleString('en-IN'):'Not entered'}</b></div><div class="pay">Estimated return<b>${payout?'₹'+payout.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}</b></div></div>
   <div class="sub">You placed this bet: ${fmt(m.placedAt)}</div>
   <div class="myrow"><input type="number" min="0" inputmode="numeric" placeholder="Stake amount ₹ (optional)" value="${m.amount||''}" onchange="setAmt('${m.key.replace(/'/g,"\\'")}',this.value)"><button class="mybtn remove" onclick="removeMy('${m.key.replace(/'/g,"\\'")}')">Remove</button></div></article>`; }
  $('#list').innerHTML=html;
@@ -169,19 +173,20 @@ document.querySelectorAll('[data-match]').forEach(b=>b.onclick=()=>{matchF=(matc
 $('#tabMy').onclick=()=>{matchF='my';render()};
 function dedupe(list){const fin=new Set(list.filter(b=>b.finished&&(b.result==='WON'||b.result==='LOST')).map(b=>b.url));const seen=new Set();return list.filter(b=>{if(b.finished&&!(b.result==='WON'||b.result==='LOST'))return false;if(!b.finished&&fin.has(b.url))return false;const k=(b.finished?'F':'A')+b.url;if(seen.has(k))return false;seen.add(k);return true})}
 async function fetchJson(u,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
-function cleanList(list){const now=Date.now();return dedupe((list||[]).map(sanitize)).filter(b=>{if(b.available===false||b.isAvailable===false||b.betSlipAvailable===false)return false;if(b.odds&&!(b.odds>=1.01&&b.odds<=1.07))return false;if(String(b.sourceName||'').includes('OddsPapi')){const checked=new Date(b.oddsChecked||b.addedAt||0).getTime();if(!checked||now-checked>20*60*1000)return false;const start=new Date(b.starts||0).getTime();if(start&&start<=now)return false;}return true})}
-function apply(d,merge){if(!d||!d.bets||!d.bets.length)return false;const incoming=cleanList(d.bets);
- // Never let the 2-bet bets.json wipe out Telegram bets already on screen: merge by url, incoming wins.
- bets=merge?cleanList([...incoming,...bets]):incoming;
+function cleanList(list){const now=Date.now();return dedupe((list||[]).map(sanitize)).filter(b=>{if(b.available===false||b.isAvailable===false||b.betSlipAvailable===false)return false;if(b.odds&&!(b.odds>=1.01&&b.odds<=1.07))return false;if(String(b.sourceName||'').includes('OddsPapi')){const checked=new Date(b.oddsChecked||b.addedAt||0).getTime();if(!checked||now-checked>8*60*60*1000)return false;const start=new Date(b.starts||0).getTime();if(start&&start<=now)return false;}return true})}
+function apply(d,merge,sourceHint){if(!d||!Array.isArray(d.bets))return false;const incoming=cleanList(d.bets);
+ // Replace the source represented by this feed so removed/expired rows do not linger in memory.
+ const sources=new Set(incoming.map(b=>b.sourceName||'unknown'));
+ bets=merge?cleanList([...bets.filter(b=>!sources.has(b.sourceName||'unknown')&&!(sourceHint&&String(b.sourceName||'').startsWith(sourceHint))),...incoming]):incoming;
  $('#upd').textContent='Updated '+fmt(d.updatedAt||Date.now());render();return true}
 let loading=false;
 async function load(){if(loading)return;loading=true;
  // Instant paint from last good endpoint response cached on this phone.
  if(!bets.length){try{const c=JSON.parse(localStorage.getItem('lowodds_cache_v1')||'null');if(c)apply(c)}catch(e){}}
  const jobs=[
-  fetchJson('bets.json?t='+Date.now(),6000).then(d=>apply(d,true)).catch(()=>false),
-  fetchJson('stake_odds.json?t='+Date.now(),6000).then(d=>apply(d,true)).catch(()=>false),
-  fetchJson('stake_api.json?t='+Date.now(),6000).then(d=>apply(d,true)).catch(()=>false),
+  fetchJson('bets.json?t='+Date.now(),6000).then(d=>apply(d,true,'Telegram')).catch(()=>false),
+  fetchJson('stake_odds.json?t='+Date.now(),6000).then(d=>apply(d,true,'OddsPapi')).catch(()=>false),
+  fetchJson('stake_api.json?t='+Date.now(),6000).then(d=>apply(d,true,'Stake API')).catch(()=>false),
   fetchJson('https://lowoddsports.netlify.app/.netlify/functions/lowbets',30000).then(d=>{const ok=apply(d,true);if(ok){try{localStorage.setItem('lowodds_cache_v1',JSON.stringify(d))}catch(e){}}return ok}).catch(()=>false)
  ];
  const res=await Promise.all(jobs);loading=false;
