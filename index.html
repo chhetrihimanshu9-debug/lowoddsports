@@ -70,9 +70,11 @@ function isPendingResult(b){
  const fallback=new Date(b.starts||b.postedAt||b.addedAt).getTime();
  const ageFrom=Number.isFinite(t)?t:fallback;
  if(!Number.isFinite(ageFrom))return false;
- // Stale picks are removed from Live/Upcoming if no reliable result/status update arrives.
+ // Hide stale Telegram LIVE/upcoming picks after 60 minutes past their expected start.
+ // This is a fallback when the source has not supplied a confirmed FINISHED status.
+ const isTelegram=String(b.sourceName||'').includes('Telegram');
  const sport=String(b.sport||'').toLowerCase();
- const hours=String(b.sourceName||'').includes('Telegram')?2:(sport.includes('cricket')?36:8);
+ const hours=isTelegram?1:(sport.includes('cricket')?36:8);
  return Date.now()-ageFrom>=hours*3600000;
 }
 function isLiveBet(b){
