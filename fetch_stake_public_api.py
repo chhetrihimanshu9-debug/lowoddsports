@@ -157,7 +157,10 @@ if tournament_tasks:
                     "market": market or "Stake market", "outcome": label,
                     "odds": round(price, 3), "starts": start, "url": url,
                     "sourceName": "Stake API", "oddsChecked": iso(),
-                    "addedAt": iso(), "live": bool(live)
+                    "addedAt": iso(), "live": bool(live),
+                    "available": available is not False,
+                    "betSlipAvailable": obj.get("betSlipAvailable", obj.get("isBettable", available)) is not False,
+                    "status": status or "unknown"
                 })
             for key, value in obj.items():
                 if isinstance(value, (dict, list)):
