@@ -66,16 +66,16 @@ function isPendingResult(b){
  if(b.finished)return false;
  const status=String(b.status||b.state||b.matchStatus||'').toLowerCase();
  if(/finished|ended|complete|completed|settled|cancelled|canceled|closed|abandoned/.test(status))return true;
+ const market=String(b.market||'').toLowerCase();
+ if(/\\b(finished|ended|settled|cancelled|abandoned)\\b/.test(market))return true;
  const t=startMs(b);
  const fallback=new Date(b.starts||b.postedAt||b.addedAt).getTime();
  const ageFrom=Number.isFinite(t)?t:fallback;
  if(!Number.isFinite(ageFrom))return false;
- // Hide stale Telegram LIVE/upcoming picks after 60 minutes past their expected start.
- // This is a fallback when the source has not supplied a confirmed FINISHED status.
- const isTelegram=String(b.sourceName||'').includes('Telegram');
- const sport=String(b.sport||'').toLowerCase();
- const hours=isTelegram?1:(sport.includes('cricket')?36:8);
- return Date.now()-ageFrom>=hours*3600000;
+ // Fallback for feeds that never send a final status: hide any pick
+ // one hour after its listed/expected start, regardless of sport.
+ // Confirmed live status is unavailable in these Telegram feed records.
+ return Date.now()-ageFrom>=1*3600000;
 }
 function isLiveBet(b){
  if(b.finished||isPendingResult(b))return false;
