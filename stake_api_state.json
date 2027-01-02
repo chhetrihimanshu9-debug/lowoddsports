@@ -1,5 +1,5 @@
 {
-  "lastRequestAt": 1798908697.9115834,
+  "lastRequestAt": 1798910522.7319264,
   "tournaments": [
     {
       "id": "premier-league",
@@ -275,7 +275,7 @@
       "type": "sport"
     }
   ],
-  "sportIndex": 7,
+  "sportIndex": 8,
   "tournamentTasks": [
     {
       "sportId": "soccer",
@@ -804,6 +804,18 @@
       "sportName": "Formula 1",
       "tournamentId": "formula-1-2027",
       "tournamentName": "Formula 1 2027"
+    },
+    {
+      "sportId": "counter-strike",
+      "sportName": "CS2",
+      "tournamentId": "res-showdown-5-europe-t6",
+      "tournamentName": "RES Showdown 5: Europe"
+    },
+    {
+      "sportId": "counter-strike",
+      "sportName": "CS2",
+      "tournamentId": "res-showdown-5-south-america-t10",
+      "tournamentName": "RES Showdown 5: South America"
     }
   ],
   "matchTasks": []
